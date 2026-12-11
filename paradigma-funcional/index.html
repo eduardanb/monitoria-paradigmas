@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haskell do zero à graduação · Monitoria de Paradigmas UEPB</title>
+<meta name="description" content="Guia de Haskell em português para quem nunca viu a linguagem, com exemplos executáveis, quiz e exercícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="barra-topo">
+  <header class="wrap topo">
+    <a class="logo" href="#">λ Haskell</a>
+    <nav>
+      <a href="#o-que-e">Começar</a>
+      <a href="#sintaxe">Fundamentos</a>
+      <a href="#ordem-superior">Intermediário</a>
+      <a href="#monads">Avançado</a>
+      <a class="destaque" href="#exercicios">Praticar</a>
+    </nav>
+    <a class="btn pequeno" href="#quiz">Quiz</a>
+  </header>
+</div>
+
+<div class="wrap">
+  <div class="aviso"><span class="selo">UEPB</span> Material da monitoria de Paradigmas de Programação. <a href="../paradigma-logico/">Ver também: Prolog →</a></div>
+
+  <div class="hero">
+    <div>
+      <h1>Diga <em>o que</em> calcular, não como.</h1>
+      <p>Haskell explicado para quem nunca viu: do primeiro <code>dobro</code> até monads, com código que você edita e roda.</p>
+      <div class="botoes">
+        <a class="btn cta" href="#o-que-e">Começar a estudar</a>
+        <a class="btn" href="#exercicios">Exercícios</a>
+      </div>
+    </div>
+    <div class="editor" aria-hidden="true">
+      <header><span>aula.hs</span><span>Run</span></header>
+<pre><span class="t">quadradosPares</span> :: <span class="k">Int</span>
+<span class="t">quadradosPares</span> =
+  sum [ x * x
+      | x &lt;- [<span class="s">1</span>..<span class="s">10</span>]
+      , even x ]
+
+main = print quadradosPares</pre>
+      <div class="resultado">220</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="indice" aria-label="Índice">
+      <p>Começando</p>
+      <a href="#o-que-e">O que é Haskell</a>
+      <a href="#historia">História</a>
+      <a href="#uso">Vantagens e uso</a>
+      <a href="#primeiros-passos">Primeiros passos</a>
+      <p>Fundamentos</p>
+      <a href="#sintaxe">Sintaxe e funções</a>
+      <a href="#tipos">Tipos básicos</a>
+      <a href="#listas">Listas e tuplas</a>
+      <a href="#decisao">Decisões</a>
+      <a href="#recursao">Padrões e recursão</a>
+      <p>Intermediário</p>
+      <a href="#ordem-superior">Ordem superior</a>
+      <a href="#folds">Folds</a>
+      <a href="#preguica">Avaliação preguiçosa</a>
+      <a href="#dados">Tipos próprios</a>
+      <a href="#maybe">Maybe e Either</a>
+      <a href="#classes">Type classes</a>
+      <p>Avançado</p>
+      <a href="#modulos">Módulos e Map</a>
+      <a href="#io">Entrada e saída</a>
+      <a href="#functor">Functor e Applicative</a>
+      <a href="#monads">Monads</a>
+      <a href="#concorrencia">Concorrência</a>
+      <p>Praticar</p>
+      <a href="#erros">Erros comuns</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#glossario">Glossário e fontes</a>
+    </nav>
+
+<main>
+
+<section id="o-que-e">
+  <h2>O que é Haskell?</h2>
+  <div class="dica"><strong>Nunca viu Haskell? Comece aqui.</strong> Um <em>paradigma</em> é um jeito de pensar a solução. Em C ou Python você costuma dar ordens: "crie uma variável, repita, some". Em Haskell você <strong>descreve o resultado</strong> usando funções. Leia na ordem, tente adivinhar cada resposta e só depois clique em <em>Rodar</em>.</div>
+  <p>Haskell é uma linguagem <strong>funcional pura</strong>: um programa é feito de funções como as da matemática. Em <code>f(x) = x + 1</code>, o mesmo <code>x</code> sempre dá o mesmo resultado, e nada mais muda no mundo.</p>
+  <h3>Imperativo x funcional</h3>
+  <p>Problema: somar os quadrados dos pares de 1 a 10 (4 + 16 + 36 + 64 + 100 = 220).</p>
+  <div class="grade">
+    <div class="card"><h3>Python: como fazer</h3><pre>total = 0
+for x in range(1, 11):
+    if x % 2 == 0:
+        total += x * x
+print(total)</pre><p>Passos, um laço e uma variável que muda.</p></div>
+    <div class="card"><h3>Haskell: o que calcular</h3><pre>sum [ x * x
+    | x &lt;- [1..10]
+    , even x ]</pre><p>"A soma de x*x, para cada x de 1 a 10, se x for par."</p></div>
+  </div>
+  <h3>Os 5 pilares</h3>
+  <div class="tabela"><table>
+    <tr><th>Pilar</th><th>Em uma frase</th><th>Analogia</th></tr>
+    <tr><td>Pureza</td><td>Mesma entrada, mesma saída, sem efeitos colaterais</td><td>Uma calculadora: 2 × 3 sempre dá 6</td></tr>
+    <tr><td>Imutabilidade</td><td>Valores não mudam; você cria novos</td><td>Escrever de caneta: não apaga, usa outra folha</td></tr>
+    <tr><td>Funções de 1ª classe</td><td>Funções são valores</td><td>Uma receita que você pode entregar a outra pessoa</td></tr>
+    <tr><td>Tipagem forte com inferência</td><td>O compilador descobre e confere os tipos</td><td>Peças que só encaixam se tiverem o formato certo</td></tr>
+    <tr><td>Avaliação preguiçosa</td><td>Só calcula o que for necessário</td><td>A pizzaria só faz a pizza depois do pedido</td></tr>
+  </table></div>
+  <h3>Pureza na prática</h3>
+  <p>Um <strong>efeito colateral</strong> é mudar algo fora da função: a tela, um arquivo, uma variável global. Como funções puras não fazem isso, vale a <em>transparência referencial</em>: você pode trocar a chamada <code>dobro 4</code> por <code>8</code> em qualquer lugar sem mudar o programa. Os efeitos existem, mas ficam marcados no tipo <code>IO</code>.</p>
+  <pre data-q="dobro 4||dobro 4 + dobro 4">dobro :: Int -> Int
+dobro n = n * 2</pre>
+</section>
+
+<section id="historia">
+  <h2>História e filosofia</h2>
+  <p>No fim dos anos 70, a avaliação preguiçosa ganhou destaque nas pesquisas. Nos anos 80 surgiram várias linguagens funcionais (Miranda, Lazy ML, Orwell, Clean, Hope), sem um padrão comum. A mais usada, Miranda (1985), era proprietária. Faltava um padrão aberto.</p>
+  <div class="tabela"><table>
+    <tr><th>Ano</th><th>O que aconteceu</th></tr>
+    <tr><td>1987</td><td>Na conferência FPCA, decide-se criar um comitê para uma linguagem funcional aberta</td></tr>
+    <tr><td>1988–89</td><td>O comitê escreve a especificação</td></tr>
+    <tr><td>1990</td><td>Haskell 1.0</td></tr>
+    <tr><td>1999</td><td>Haskell 98, o primeiro padrão estável</td></tr>
+    <tr><td>2003</td><td>Revisão do relatório Haskell 98</td></tr>
+    <tr><td>2010</td><td>Padrão Haskell 2010</td></tr>
+    <tr><td>Hoje</td><td>O GHC (Glasgow Haskell Compiler) é a implementação mais usada</td></tr>
+  </table></div>
+  <div class="tabela"><table>
+    <tr><th>Pessoa</th><th>Contribuição</th></tr>
+    <tr><td>Haskell B. Curry</td><td>Lógico cuja obra inspirou o nome da linguagem e do <em>currying</em></td></tr>
+    <tr><td>Simon Peyton Jones</td><td>Um dos principais arquitetos do GHC, na época na Microsoft Research</td></tr>
+    <tr><td>Philip Wadler</td><td>Universidade de Edimburgo; sistema de tipos e monads</td></tr>
+    <tr><td>Paul Hudak</td><td>Yale; um dos fundadores do comitê</td></tr>
+  </table></div>
+  <h3>Objetivos do comitê</h3>
+  <ol>
+    <li>Servir para ensino, pesquisa e aplicações grandes.</li>
+    <li>Ter sintaxe e semântica formalmente especificadas.</li>
+    <li>Ser livre para implementar e distribuir.</li>
+    <li>Reduzir a diversidade entre linguagens funcionais.</li>
+    <li>Basear-se em ideias sólidas de programação funcional.</li>
+  </ol>
+  <div class="escura">
+    <blockquote>"Escrever <em>o que</em> deve ser feito, e não como fazê-lo."</blockquote>
+    <p>A filosofia da linguagem, em uma frase.</p>
+  </div>
+  <h3>Estilos que Haskell suporta</h3>
+  <div class="tabela"><table>
+    <tr><th>Estilo</th><th>Em palavras simples</th></tr>
+    <tr><td>Funcional pura</td><td>O principal: programas são funções sem efeitos escondidos</td></tr>
+    <tr><td>Declarativa</td><td>Você descreve o resultado, não os passos</td></tr>
+    <tr><td>Concorrente</td><td>Várias tarefas andando ao mesmo tempo</td></tr>
+    <tr><td>Paralela</td><td>Usar vários núcleos para acelerar um cálculo</td></tr>
+    <tr><td>Genérica</td><td>Uma função que serve para vários tipos, como <code>length</code></td></tr>
+    <tr><td>Orientada a tipos</td><td>Os tipos guiam o programa e o compilador confere</td></tr>
+  </table></div>
+</section>
+
+<section id="uso">
+  <h2>Vantagens, limitações e uso</h2>
+  <div class="grade">
+    <div class="card"><h3>Vantagens</h3><ul><li>Muitos erros aparecem antes de rodar</li><li>Comportamento previsível</li><li>Funções pequenas, fáceis de testar e combinar</li><li>Imutabilidade ajuda no paralelismo</li></ul></div>
+    <div class="card"><h3>Limitações</h3><ul><li>Curva de aprendizado alta (monads, tipos avançados)</li><li>Menos vagas que Java ou Python</li><li>Exige reconstruir o jeito de pensar</li><li>A preguiça pode surpreender no uso de memória</li></ul></div>
+  </div>
+  <p><strong>Áreas:</strong> pesquisa, compiladores, sistemas financeiros, blockchain. <strong>Projetos em Haskell:</strong> o próprio GHC, Pandoc (conversor de documentos), ShellCheck (analisador de scripts), XMonad (gerenciador de janelas) e a plataforma Cardano.</p>
+</section>
+
+<section id="primeiros-passos">
+  <h2>Primeiros passos</h2>
+  <ol>
+    <li><strong>Aqui na página:</strong> edite um exemplo e clique em <em>Rodar</em>. O código é compilado pelo serviço <a href="https://wandbox.org" target="_blank" rel="noopener">Wandbox</a>, então precisa de internet. Não escreva dados pessoais no código.</li>
+    <li><strong>No navegador:</strong> <a href="https://play.haskell.org" target="_blank" rel="noopener">Haskell Playground</a>.</li>
+    <li><strong>No computador:</strong> instale com o <a href="https://www.haskell.org/ghcup/" target="_blank" rel="noopener">GHCup</a>, o instalador recomendado.</li>
+  </ol>
+  <div class="tabela"><table>
+    <tr><th>Ferramenta</th><th>Para quê</th></tr>
+    <tr><td>GHC</td><td>Compila o programa</td></tr>
+    <tr><td>GHCi</td><td>Modo interativo: digita e vê o resultado</td></tr>
+    <tr><td>Cabal e Stack</td><td>Organizam projetos e dependências</td></tr>
+    <tr><td>Hackage e Hoogle</td><td>Repositório de pacotes e busca de funções pelo tipo</td></tr>
+  </table></div>
+  <pre data-q="main">main :: IO ()
+main = putStrLn "Olá, Haskell!"</pre>
+  <pre class="solto">$ ghc Ola.hs      -- compila
+$ ./Ola
+Olá, Haskell!
+
+$ ghci
+ghci> :load Ola.hs    -- carrega o arquivo
+ghci> :reload         -- recarrega após editar
+ghci> :type 'a'       -- mostra o tipo (ou :t)
+ghci> :info Show      -- detalhes (ou :i)
+ghci> :quit</pre>
+  <p>Nos exemplos desta página, a caixa <code>ghci&gt;</code> mostra o valor de uma expressão. Comandos como <code>:t</code> só funcionam no GHCi.</p>
+</section>
+
+<section id="sintaxe">
+  <h2>Sintaxe e funções</h2>
+  <p>Definir uma função é escrever uma equação: <em>nome, parâmetros, =, resultado</em>.</p>
+  <pre class="solto">soma :: Int -> Int -> Int    -- assinatura: recebe dois Int, devolve um Int
+soma a b = a + b             -- definição</pre>
+  <ul>
+    <li>Para chamar, use <strong>espaço</strong>, sem parênteses nem vírgulas: <code>soma 2 3</code>.</li>
+    <li>Parênteses só agrupam: <code>soma (dobro 2) 3</code>.</li>
+    <li>Nomes de funções e variáveis começam com <strong>minúscula</strong>; tipos, com maiúscula.</li>
+    <li><code>--</code> é comentário; <code>{- ... -}</code> é comentário longo.</li>
+    <li>A <strong>indentação importa</strong>: o que pertence a um bloco fica alinhado.</li>
+    <li><code>x = 10</code> não é uma atribuição que muda depois: é uma definição.</li>
+  </ul>
+  <pre data-q="x||dobro 21||soma 2 3||soma (dobro 2) 3||5 `soma` 7||(+) 1 2||negativo (-5)">x = 10
+
+dobro :: Int -> Int
+dobro n = n * 2
+
+soma :: Int -> Int -> Int
+soma a b = a + b
+
+negativo :: Int -> Bool
+negativo n = n &lt; 0</pre>
+  <div class="dica">Um operador entre parênteses vira função: <code>(+) 1 2</code>. Uma função entre crases vira operador: <code>5 `soma` 7</code>. Números negativos vão entre parênteses: <code>(-5)</code>.</div>
+  <h3>Valores locais: where e let</h3>
+  <p>Para não repetir contas, dê nome a pedaços. <code>where</code> vem depois da equação; <code>let ... in</code> é uma expressão.</p>
+  <pre data-q="area 1.0||cilindro 1 10||imc 70 1.75">area :: Double -> Double
+area r = pi * r2
+  where r2 = r * r
+
+cilindro :: Double -> Double -> Double
+cilindro r h =
+  let lado = 2 * pi * r * h
+      topo = pi * r * r
+  in lado + 2 * topo
+
+imc :: Double -> Double -> String
+imc peso altura
+  | v &lt; 18.5  = "abaixo"
+  | v &lt; 25    = "faixa normal"
+  | otherwise = "acima"
+  where v = peso / altura ^ 2</pre>
+</section>
+
+<section id="tipos">
+  <h2>Tipos básicos</h2>
+  <p>Todo valor tem um <strong>tipo</strong>, conferido antes de o programa rodar. Leia <code>::</code> como "tem o tipo".</p>
+  <div class="tabela"><table>
+    <tr><th>Tipo</th><th>O que é</th><th>Exemplo</th></tr>
+    <tr><td><code>Int</code></td><td>Inteiro de tamanho fixo; pode estourar</td><td><code>42</code></td></tr>
+    <tr><td><code>Integer</code></td><td>Inteiro sem limite</td><td><code>2 ^ 100</code></td></tr>
+    <tr><td><code>Float</code>, <code>Double</code></td><td>Ponto flutuante, precisão simples e dupla</td><td><code>3.14</code></td></tr>
+    <tr><td><code>Bool</code></td><td>Verdadeiro ou falso</td><td><code>True</code></td></tr>
+    <tr><td><code>Char</code></td><td>Um caractere</td><td><code>'a'</code></td></tr>
+    <tr><td><code>String</code></td><td>Lista de <code>Char</code></td><td><code>"Haskell"</code></td></tr>
+  </table></div>
+  <pre data-q="enorme||7 / 2||div 7 2||mod 7 2||ativo||(2 ^ 64 :: Int)||'a' &lt; 'b' &amp;&amp; not False">idade :: Int
+idade = 30
+
+enorme :: Integer
+enorme = 2 ^ 100
+
+ativo :: Bool
+ativo = idade >= 18</pre>
+  <h3>Não há conversão automática</h3>
+  <p>Haskell não mistura <code>Int</code> com <code>Double</code> sozinho. Use <code>fromIntegral</code> para converter um inteiro, e <code>round</code>, <code>floor</code> ou <code>ceiling</code> para voltar. <code>show</code> transforma um valor em texto e <code>read</code> faz o caminho inverso.</p>
+  <pre data-q="media [8, 9, 10]||saudacao &quot;Ana&quot;||show 42 ++ &quot;!&quot;||(read &quot;7&quot; :: Int) + 1||floor 3.9||round 2.6">type Nome = String   -- apelido para um tipo que já existe
+
+saudacao :: Nome -> String
+saudacao n = "Olá, " ++ n
+
+media :: [Int] -> Double
+media xs = fromIntegral (sum xs) / fromIntegral (length xs)</pre>
+  <h3>Inferência e erros de tipo</h3>
+  <p>A assinatura é opcional, porque o compilador descobre o tipo. Mesmo assim, escreva: documenta e melhora as mensagens de erro.</p>
+  <pre class="solto">ghci> dobro n = n * 2
+ghci> :t dobro
+dobro :: Num a => a -> a     -- "para qualquer a numérico"
+
+ghci> "abc" + 1
+error: No instance for (Num String) ...</pre>
+</section>
+
+<section id="listas">
+  <h2>Listas e tuplas</h2>
+  <p>Uma <strong>lista</strong> guarda vários valores do <em>mesmo tipo</em>. Ela é uma corrente: cada elo é um elemento ligado ao resto. <code>:</code> coloca um elemento na frente; <code>++</code> junta duas listas.</p>
+  <pre class="solto">[1,2,3]  é o mesmo que  1 : 2 : 3 : []
+          cabeça = 1     cauda = [2,3]</pre>
+  <pre data-q="numeros||0 : numeros||numeros ++ [6, 7]||head numeros||tail numeros||length numeros||numeros !! 0||reverse numeros||take 2 numeros||drop 2 numeros||elem 3 numeros||zip [1, 2, 3] &quot;abc&quot;">numeros :: [Int]
+numeros = [1, 2, 3, 4, 5]</pre>
+  <div class="dica"><code>head []</code> e <code>!!</code> fora do intervalo quebram o programa. Prefira <em>pattern matching</em>, que obriga a pensar na lista vazia.</div>
+  <h3>Intervalos e compreensão de listas</h3>
+  <p>A compreensão lembra a notação de conjuntos: <code>[ resultado | origem, condição ]</code>.</p>
+  <pre data-q="[1..10]||[2,4..20]||['a'..'f']||take 3 [10..]||quadrados||pares||pitagoricos">numeros = [1, 2, 3, 4, 5]
+
+quadrados = [x * x | x &lt;- numeros, even x]
+
+pares = [(x, y) | x &lt;- [1, 2], y &lt;- "ab"]
+
+pitagoricos = [(a, b, c) | c &lt;- [1..20], b &lt;- [1..c], a &lt;- [1..b], a*a + b*b == c*c]</pre>
+  <h3>Tuplas</h3>
+  <p>Uma tupla é um pacote de <strong>tamanho fixo</strong> que pode misturar tipos. Pense numa ficha: nome e idade.</p>
+  <pre data-q="fst pessoa||snd pessoa||nome pessoa||trocar (1, True)">pessoa :: (String, Int)
+pessoa = ("Ana", 30)
+
+nome (n, _) = n          -- o _ ignora o que não interessa
+
+trocar (a, b) = (b, a)</pre>
+</section>
+
+<section id="decisao">
+  <h2>Decisões: if, guards e case</h2>
+  <p><code>if</code> é uma <strong>expressão</strong>: sempre devolve um valor, por isso o <code>else</code> é obrigatório. Os <em>guards</em> (<code>|</code>) deixam várias condições mais legíveis, e <code>otherwise</code> pega o resto.</p>
+  <pre data-q="maior 3 7||classifica (-5)||classifica 0||classifica 8||dia 1||dia 9">maior :: Int -> Int -> Int
+maior a b = if a > b then a else b
+
+classifica :: Int -> String
+classifica n
+  | n &lt; 0     = "negativo"
+  | n == 0    = "zero"
+  | otherwise = "positivo"
+
+-- case escolhe pelo formato do valor
+dia :: Int -> String
+dia n = case n of
+  1 -> "domingo"
+  2 -> "segunda"
+  _ -> "outro dia"</pre>
+</section>
+
+<section id="recursao">
+  <h2>Pattern matching e recursão</h2>
+  <p><strong>Pattern matching</strong> é escrever uma equação para cada formato de entrada. O Haskell testa de cima para baixo e usa a primeira que encaixar.</p>
+  <p>Como não há <code>for</code> nem <code>while</code>, a repetição é <strong>recursão</strong>: um <em>caso base</em> (onde parar) e um <em>passo</em> que reduz o problema.</p>
+  <pre data-q="fatorial 5||fatorial 20||soma [1, 2, 3, 4]||tamanho &quot;abc&quot;||fib 10||maximo [3, 9, 2]">fatorial :: Integer -> Integer
+fatorial 0 = 1
+fatorial n = n * fatorial (n - 1)
+
+soma :: [Int] -> Int
+soma []     = 0
+soma (x:xs) = x + soma xs     -- x é a cabeça, xs a cauda
+
+tamanho :: [a] -> Int         -- serve para lista de qualquer tipo
+tamanho []     = 0
+tamanho (_:xs) = 1 + tamanho xs
+
+fib :: Int -> Integer
+fib 0 = 0
+fib 1 = 1
+fib n = fib (n - 1) + fib (n - 2)
+
+maximo :: [Int] -> Int
+maximo [x]    = x
+maximo (x:xs) = max x (maximo xs)</pre>
+  <p><strong>Passo a passo</strong> de <code>soma [1,2,3]</code>:</p>
+  <pre class="solto">soma [1,2,3] = 1 + soma [2,3]
+             = 1 + (2 + soma [3])
+             = 1 + (2 + (3 + soma []))
+             = 1 + (2 + (3 + 0))  =  6</pre>
+  <div class="dica"><code>fatorial (-1)</code> nunca chega ao caso base. Numa versão robusta, trate números negativos.</div>
+  <h3>Acumuladores e recursão de cauda</h3>
+  <p>Um <strong>acumulador</strong> leva o resultado parcial junto, como o total no caixa do mercado.</p>
+  <pre data-q="somaAc [1..100]||inverte [1, 2, 3]">somaAc :: [Int] -> Int
+somaAc = go 0
+  where
+    go acc []     = acc
+    go acc (x:xs) = let novo = acc + x
+                    in novo `seq` go novo xs   -- seq calcula já
+
+inverte :: [a] -> [a]
+inverte = go []
+  where
+    go acc []     = acc
+    go acc (x:xs) = go (x:acc) xs</pre>
+  <h3>Clássico: quicksort</h3>
+  <pre data-q="qs [3, 1, 4, 1, 5, 9, 2, 6]||qs &quot;haskell&quot;">qs :: Ord a => [a] -> [a]
+qs [] = []
+qs (p:xs) =
+  qs [x | x &lt;- xs, x &lt;= p] ++ [p] ++ qs [x | x &lt;- xs, x > p]</pre>
+</section>
+
+<section id="ordem-superior">
+  <h2>Funções de ordem superior</h2>
+  <p>São funções que <strong>recebem ou devolvem funções</strong>. Elas substituem a maior parte dos laços.</p>
+  <div class="tabela"><table>
+    <tr><th>Função</th><th>O que faz</th></tr>
+    <tr><td><code>map f</code></td><td>Transforma cada elemento</td></tr>
+    <tr><td><code>filter p</code></td><td>Mantém os que passam no teste</td></tr>
+    <tr><td><code>zipWith f</code></td><td>Combina duas listas, par a par</td></tr>
+    <tr><td><code>all</code>, <code>any</code></td><td>Todos passam? Algum passa?</td></tr>
+  </table></div>
+  <pre data-q="map (*2) [1, 2, 3]||filter even [1..10]||zipWith (+) [1, 2] [10, 20]||all even [2, 4]||any (> 3) [1, 2]||map (\x -> x * x + 1) [1, 2, 3]||aplicarDuas (+3) 10||map (somaN 5) [1, 2]">aplicarDuas :: (a -> a) -> a -> a
+aplicarDuas f x = f (f x)
+
+somaN :: Int -> (Int -> Int)
+somaN n = \x -> x + n      -- devolve uma função</pre>
+  <p><code>\x -> x + n</code> é uma <strong>lambda</strong>: uma função sem nome, usada na hora.</p>
+  <h3>Currying e aplicação parcial</h3>
+  <p>Toda função recebe <strong>um argumento por vez</strong>. <code>soma 3</code> é uma nova função esperando o segundo número. Por isso o tipo <code>Int -> Int -> Int</code> se lê <code>Int -> (Int -> Int)</code>.</p>
+  <pre data-q="maisTres 10||map maisTres [1, 2, 3]||map (soma 100) [1, 2]||map (/ 2) [10, 20]||map (2 /) [10, 20]">soma :: Int -> Int -> Int
+soma a b = a + b
+
+maisTres :: Int -> Int
+maisTres = (+3)            -- uma "seção" de operador</pre>
+  <h3>Composição e $</h3>
+  <p><code>(f . g) x</code> é <code>f (g x)</code>: uma linha de montagem, lida da direita para a esquerda. <code>f $ x</code> aplica <code>f</code> a tudo o que vem depois, poupando parênteses.</p>
+  <pre data-q="somaQuadrados [1, 2, 3]||total||(not . even) 3">quadrado :: Int -> Int
+quadrado x = x * x
+
+somaQuadrados :: [Int] -> Int
+somaQuadrados = sum . map quadrado
+
+total = sum $ map quadrado [1, 2, 3]</pre>
+</section>
+
+<section id="folds">
+  <h2>Folds: resumir uma lista</h2>
+  <p>Um <strong>fold</strong> ("dobra") percorre a lista combinando os elementos num único valor. Você informa a operação, o valor inicial e a lista.</p>
+  <pre class="solto">foldr (+) 0 [1,2,3]  =  1 + (2 + (3 + 0))    -- agrupa pela direita
+foldl (+) 0 [1,2,3]  =  ((0 + 1) + 2) + 3    -- agrupa pela esquerda</pre>
+  <pre data-q="foldr (+) 0 [1, 2, 3, 4]||foldr (-) 0 [1, 2, 3]||foldl (-) 0 [1, 2, 3]||foldl' (+) 0 [1..100000]||produto [1..5]||meuMap (*2) [1, 2]||scanl (+) 0 [1, 2, 3]">import Data.List (foldl')
+
+produto :: [Int] -> Int
+produto = foldr (*) 1
+
+meuMap :: (a -> b) -> [a] -> [b]
+meuMap f = foldr (\x resto -> f x : resto) []</pre>
+  <div class="dica">Para somar listas grandes, use <code>foldl'</code>: ele calcula a cada passo e não acumula contas pendentes na memória. <code>scanl</code> mostra os resultados parciais.</div>
+</section>
+
+<section id="preguica">
+  <h2>Avaliação preguiçosa</h2>
+  <p>Uma expressão só é calculada quando o resultado é necessário. Por isso existem <strong>listas infinitas</strong>: você usa só um pedaço.</p>
+  <pre data-q="take 5 [1..]||take 8 fibs||takeWhile (&lt; 40) quadrados||take 10 primos||take 5 (cycle [1, 2])||fst (1, undefined)">fibs :: [Integer]
+fibs = 0 : 1 : zipWith (+) fibs (tail fibs)
+
+quadrados = map (^ 2) [1..]
+
+primos :: [Int]
+primos = crivo [2..]
+  where crivo (p:xs) = p : crivo [x | x &lt;- xs, x `mod` p /= 0]</pre>
+  <p><code>fst (1, undefined)</code> funciona porque o segundo valor nunca é pedido. Já <code>length [1..]</code> nunca termina: precisa percorrer tudo.</p>
+</section>
+
+<section id="dados">
+  <h2>Criando seus tipos</h2>
+  <p><code>data</code> cria um tipo novo. Cada opção é um <strong>construtor</strong>, que pode carregar valores. Isso se chama <em>tipo algébrico</em>.</p>
+  <pre data-q="area (Retangulo 3 4)||area (Circulo 1)||Circulo 2||map area formas">data Forma
+  = Circulo Double
+  | Retangulo Double Double
+  deriving (Show, Eq)
+
+area :: Forma -> Double
+area (Circulo r)     = pi * r * r
+area (Retangulo l a) = l * a
+
+formas = [Circulo 1, Retangulo 2 5]</pre>
+  <p><code>deriving</code> pede que o compilador gere sozinho como mostrar (<code>Show</code>) e comparar (<code>Eq</code>).</p>
+  <h3>Records e newtype</h3>
+  <p>Um <em>record</em> dá nome aos campos. <code>newtype</code> cria um tipo diferente a partir de outro, para não confundir, por exemplo, reais com dólares.</p>
+  <pre data-q="nome ana||idade ana||ana { idade = 21 }||somar (Reais 10) (Reais 5)">data Aluno = Aluno { nome :: String, idade :: Int }
+  deriving Show
+
+ana = Aluno { nome = "Ana", idade = 20 }
+
+newtype Reais = Reais Double deriving Show
+
+somar :: Reais -> Reais -> Reais
+somar (Reais a) (Reais b) = Reais (a + b)</pre>
+  <p><code>ana { idade = 21 }</code> não altera <code>ana</code>: cria uma cópia modificada.</p>
+  <h3>Tipos recursivos: árvores</h3>
+  <pre data-q="emOrdem arvore||altura arvore||busca 4 arvore">data Arvore a = Vazia | No (Arvore a) a (Arvore a)
+
+inserir :: Ord a => a -> Arvore a -> Arvore a
+inserir x Vazia = No Vazia x Vazia
+inserir x t@(No e v d)       -- t@ dá nome ao valor inteiro
+  | x &lt; v     = No (inserir x e) v d
+  | x > v     = No e v (inserir x d)
+  | otherwise = t
+
+emOrdem Vazia      = []
+emOrdem (No e v d) = emOrdem e ++ [v] ++ emOrdem d
+
+altura Vazia      = 0
+altura (No e _ d) = 1 + max (altura e) (altura d)
+
+busca _ Vazia = False
+busca x (No e v d)
+  | x == v    = True
+  | x &lt; v     = busca x e
+  | otherwise = busca x d
+
+arvore = foldr inserir Vazia [4, 8, 1, 3, 5 :: Int]</pre>
+</section>
+
+<section id="maybe">
+  <h2>Maybe e Either</h2>
+  <p>Em vez de <code>null</code> ou de travar, o tipo avisa que algo pode dar errado. <code>Maybe</code> é uma caixa que está <strong>cheia</strong> (<code>Just</code>) ou <strong>vazia</strong> (<code>Nothing</code>). <code>Either</code> explica o erro: <code>Left</code> é a falha e <code>Right</code>, o sucesso.</p>
+  <pre data-q="divide 10 2||divide 1 0||mostra (divide 9 3)||parse &quot;&quot;||parse &quot;abc&quot;||lookup 2 [(1, &quot;um&quot;), (2, &quot;dois&quot;)]">divide :: Int -> Int -> Maybe Int
+divide _ 0 = Nothing
+divide a b = Just (a `div` b)
+
+mostra :: Maybe Int -> String
+mostra Nothing  = "não dá"
+mostra (Just v) = "deu " ++ show v
+
+parse :: String -> Either String Int
+parse "" = Left "vazio"
+parse s  = Right (length s)</pre>
+  <p>Para usar o valor, é preciso abrir a caixa com pattern matching. O compilador pode avisar quando você esquece um caso.</p>
+</section>
+
+<section id="classes">
+  <h2>Type classes</h2>
+  <p>Uma <strong>type class</strong> é um conjunto de operações que um tipo pode oferecer, parecida com uma interface. <code>Num a =></code> se lê "desde que <code>a</code> seja um número".</p>
+  <div class="tabela"><table>
+    <tr><th>Classe</th><th>Operações</th><th>Para quê</th></tr>
+    <tr><td><code>Eq</code></td><td><code>== /=</code></td><td>Comparar igualdade</td></tr>
+    <tr><td><code>Ord</code></td><td><code>&lt; > compare</code></td><td>Ordenar</td></tr>
+    <tr><td><code>Show</code></td><td><code>show</code></td><td>Converter em texto</td></tr>
+    <tr><td><code>Num</code></td><td><code>+ - *</code></td><td>Aritmética</td></tr>
+  </table></div>
+  <pre data-q="Vermelho||Vermelho == Azul||descrever Verde||[minBound .. maxBound :: Cor]||maximum [Vermelho, Azul]">data Cor = Vermelho | Verde | Azul
+  deriving (Show, Eq, Ord, Enum, Bounded)
+
+class Descricao a where
+  descrever :: a -> String
+
+instance Descricao Cor where
+  descrever Vermelho = "quente"
+  descrever _        = "frio"</pre>
+  <h3>Instância escrita à mão e Monoid</h3>
+  <p>Você pode ensinar seu tipo a ser mostrado do seu jeito. <code>Semigroup</code> define como juntar dois valores (<code>&lt;&gt;</code>), e <code>Monoid</code> acrescenta um valor neutro.</p>
+  <pre data-q="Ponto 1 2||Total 2 &lt;> Total 3||mconcat [Total 1, Total 2, Total 3]">data Ponto = Ponto Int Int
+instance Show Ponto where
+  show (Ponto x y) = "(" ++ show x ++ "; " ++ show y ++ ")"
+
+newtype Total = Total Int deriving Show
+instance Semigroup Total where
+  Total a &lt;> Total b = Total (a + b)
+instance Monoid Total where
+  mempty = Total 0</pre>
+</section>
+
+<section id="modulos">
+  <h2>Módulos, textos e Map</h2>
+  <p>Um <strong>módulo</strong> é uma caixa de funções prontas, trazida com <code>import</code>. <code>Data.Map</code> é um dicionário imutável (chave → valor).</p>
+  <pre data-q="sort [3, 1, 2]||nub [1, 1, 2]||group (sort &quot;banana&quot;)||words &quot;oi mundo&quot;||unwords [&quot;a&quot;, &quot;b&quot;]||map toUpper &quot;uepb&quot;||Map.lookup &quot;ana&quot; notas||Map.toList (Map.insert &quot;eva&quot; 8 notas)||contar &quot;banana&quot;">import Data.List (sort, group, nub)
+import Data.Char (toUpper)
+import qualified Data.Map as Map
+
+notas = Map.fromList [("ana", 9), ("rui", 7)]
+
+contar :: String -> [(Char, Int)]
+contar s = Map.toList (Map.fromListWith (+) [(c, 1) | c &lt;- s])</pre>
+</section>
+
+<section id="io">
+  <h2>Entrada e saída (IO)</h2>
+  <p>Como tratar a tela e o teclado numa linguagem pura? Um valor <code>IO a</code> é uma <strong>ação</strong>: uma receita que, quando executada, faz algo e produz um <code>a</code>. O <code>main</code> é a ação que o programa executa.</p>
+  <ul>
+    <li><code>do</code> coloca ações em sequência.</li>
+    <li><code>x &lt;- acao</code> executa a ação e dá nome ao resultado.</li>
+    <li><code>let y = ...</code> dá nome a um valor puro.</li>
+    <li><code>()</code>, o <em>unit</em>, é o "nada de útil" devolvido por quem só faz um efeito.</li>
+  </ul>
+  <pre data-q="main" data-in="Ana|3">main :: IO ()
+main = do
+  nome &lt;- getLine
+  texto &lt;- getLine
+  let n = read texto :: Int
+  putStrLn ("Olá, " ++ nome ++ "!")
+  mapM_ (\i -> print (i * n)) [1, 2, 3]</pre>
+  <p>A caixa abaixo do botão é o "teclado": cada linha é lida por um <code>getLine</code>. A boa prática é deixar a lógica em funções puras e usar <code>IO</code> só na borda.</p>
+</section>
+
+<section id="functor">
+  <h2>Functor e Applicative</h2>
+  <p>Imagine um valor dentro de uma caixa (<code>Maybe</code>, lista, <code>IO</code>). <strong>Functor</strong> permite aplicar uma função ao conteúdo sem abrir a caixa, com <code>fmap</code> ou <code>&lt;$&gt;</code>. <strong>Applicative</strong> combina várias caixas com <code>&lt;*&gt;</code>.</p>
+  <pre data-q="fmap (+1) (Just 2)||(+1) &lt;$> Nothing||(*10) &lt;$> [1, 2]||(+) &lt;$> Just 2 &lt;*> Just 3||(+) &lt;$> Just 2 &lt;*> Nothing||pure 5 :: Maybe Int||dobrarTudo (Caixa 4)">data Caixa a = Caixa a deriving Show
+
+instance Functor Caixa where
+  fmap f (Caixa x) = Caixa (f x)
+
+dobrarTudo = fmap (*2)</pre>
+</section>
+
+<section id="monads">
+  <h2>Monads, sem mistério</h2>
+  <p>Uma <strong>monad</strong> é um jeito de <strong>encadear passos que têm um contexto</strong>: podem falhar, ter várias respostas ou mexer com o mundo. O operador <code>&gt;&gt;=</code> pega o resultado de um passo e entrega ao próximo, cuidando do contexto.</p>
+  <p>Com <code>Maybe</code>: se um passo der <code>Nothing</code>, os seguintes são pulados.</p>
+  <pre data-q="calculo 100||calculo 5||calculoDo 100||pares||Just 4 >>= metade >>= metade">metade :: Int -> Maybe Int
+metade n
+  | even n    = Just (n `div` 2)
+  | otherwise = Nothing
+
+calculo :: Int -> Maybe Int
+calculo n = metade n >>= metade
+
+-- a mesma coisa com a notação do
+calculoDo :: Int -> Maybe Int
+calculoDo n = do
+  a &lt;- metade n
+  b &lt;- metade a
+  return b
+
+-- na monad de lista, cada &lt;- percorre todas as opções
+pares = do
+  x &lt;- [1, 2, 3]
+  y &lt;- "ab"
+  return (x, y)</pre>
+  <div class="dica">O <code>do</code> não é exclusivo de <code>IO</code>: serve para qualquer monad. <code>return</code> apenas coloca um valor na caixa; ele <strong>não</strong> encerra a função.</div>
+</section>
+
+<section id="concorrencia">
+  <h2>Concorrência</h2>
+  <p><code>forkIO</code> inicia uma tarefa leve, e uma <code>MVar</code> é uma caixinha para as tarefas trocarem valores com segurança. Como os dados são imutáveis, há menos disputas.</p>
+  <pre data-q="main">import Control.Concurrent
+
+main :: IO ()
+main = do
+  caixa &lt;- newEmptyMVar
+  _ &lt;- forkIO (putMVar caixa (sum [1..1000]))
+  resultado &lt;- takeMVar caixa     -- espera a outra tarefa
+  print resultado</pre>
+</section>
+
+<section id="erros">
+  <h2>Erros comuns</h2>
+  <div class="tabela"><table>
+    <tr><th>Mensagem ou sintoma</th><th>Causa provável</th></tr>
+    <tr><td><code>Variable not in scope</code></td><td>Nome digitado errado ou não definido</td></tr>
+    <tr><td><code>Couldn't match type</code></td><td>Tipos incompatíveis; leia o esperado e o recebido</td></tr>
+    <tr><td><code>No instance for (Num String)</code></td><td>Misturou texto com número</td></tr>
+    <tr><td><code>No instance for (Show ...)</code></td><td>Faltou <code>deriving Show</code>, ou tentou mostrar uma função</td></tr>
+    <tr><td><code>parse error</code></td><td>Indentação ou parênteses</td></tr>
+    <tr><td><code>Non-exhaustive patterns</code></td><td>Faltou uma equação, muitas vezes a da lista vazia</td></tr>
+    <tr><td>Nunca termina</td><td>Falta caso base ou consumiu uma lista infinita inteira</td></tr>
+  </table></div>
+  <p>Dica: leia a primeira mensagem de erro com calma, confira a linha indicada e teste funções pequenas no GHCi.</p>
+</section>
+
+<section id="quiz">
+  <h2>Quiz</h2>
+  <div id="quiz-lista"></div>
+  <p id="placar" aria-live="polite"></p>
+</section>
+
+<section id="exercicios">
+  <h2>Exercícios</h2>
+  <p>Escreva sua solução aqui, rode e só depois abra a resposta.</p>
+  <pre data-q="dobraLista [1, 2, 3]">dobraLista :: [Int] -> [Int]
+dobraLista xs = xs   -- troque pela sua solução</pre>
+  <details><summary>1. Fácil: dobraLista, dobrando cada elemento com map</summary>
+    <pre data-q="dobraLista [1, 2, 3]">dobraLista :: [Int] -> [Int]
+dobraLista = map (*2)</pre></details>
+  <details><summary>2. Médio: soma por recursão</summary>
+    <pre data-q="soma [1, 2, 3, 4]">soma :: [Int] -> Int
+soma []     = 0
+soma (x:xs) = x + soma xs</pre></details>
+  <details><summary>3. Difícil: contaPares com filter e length</summary>
+    <pre data-q="contaPares [1..10]">contaPares :: [Int] -> Int
+contaPares xs = length (filter even xs)</pre></details>
+  <details><summary>4. Palíndromo</summary>
+    <pre data-q="palindromo &quot;arara&quot;||palindromo &quot;uepb&quot;">palindromo :: String -> Bool
+palindromo s = s == reverse s</pre></details>
+  <details><summary>5. Contar quantas vezes um elemento aparece</summary>
+    <pre data-q="conta 'a' &quot;banana&quot;">conta :: Eq a => a -> [a] -> Int
+conta x = length . filter (== x)</pre></details>
+  <details><summary>6. Remover repetidos, mantendo a primeira aparição</summary>
+    <pre data-q="unicos [1, 2, 1, 3, 2]">unicos :: Eq a => [a] -> [a]
+unicos []     = []
+unicos (x:xs) = x : unicos (filter (/= x) xs)</pre></details>
+  <details><summary>7. FizzBuzz</summary>
+    <pre data-q="map fizz [1..15]">fizz :: Int -> String
+fizz n
+  | n `mod` 15 == 0 = "FizzBuzz"
+  | n `mod` 3 == 0  = "Fizz"
+  | n `mod` 5 == 0  = "Buzz"
+  | otherwise       = show n</pre></details>
+  <details><summary>8. Desafio: avaliador de expressões</summary>
+    <pre data-q="avalia (Soma (Num 2) (Mult (Num 3) (Num 4)))||avalia (Divi (Num 1) (Num 0))">data Expr
+  = Num Int
+  | Soma Expr Expr
+  | Mult Expr Expr
+  | Divi Expr Expr
+
+avalia :: Expr -> Maybe Int
+avalia (Num n)    = Just n
+avalia (Soma a b) = (+) &lt;$> avalia a &lt;*> avalia b
+avalia (Mult a b) = (*) &lt;$> avalia a &lt;*> avalia b
+avalia (Divi a b) = do
+  x &lt;- avalia a
+  y &lt;- avalia b
+  if y == 0 then Nothing else Just (x `div` y)</pre></details>
+</section>
+
+<section id="glossario">
+  <h2>Glossário e fontes</h2>
+  <p><strong>Resumo:</strong> funções puras e imutabilidade tornam o código previsível; tipos fortes pegam erros cedo; a preguiça calcula só o necessário; e no lugar de laços há recursão, pattern matching e funções de ordem superior.</p>
+  <div class="tabela"><table>
+    <tr><th>Termo</th><th>Significado simples</th></tr>
+    <tr><td>Função pura</td><td>Só depende dos argumentos e só devolve um resultado</td></tr>
+    <tr><td>Efeito colateral</td><td>Mudar algo fora da função</td></tr>
+    <tr><td>Imutável</td><td>Que não muda depois de criado</td></tr>
+    <tr><td>Lazy</td><td>Só calcula quando precisa</td></tr>
+    <tr><td>Ordem superior</td><td>Função que recebe ou devolve função</td></tr>
+    <tr><td>Currying</td><td>Um argumento por vez</td></tr>
+    <tr><td>Aplicação parcial</td><td>Dar parte dos argumentos e obter uma nova função</td></tr>
+    <tr><td>Pattern matching</td><td>Escolher a equação pelo formato do valor</td></tr>
+    <tr><td>Type class</td><td>Conjunto de operações que um tipo oferece</td></tr>
+    <tr><td>Monad</td><td>Forma de encadear passos com contexto</td></tr>
+  </table></div>
+  <h3>Para continuar estudando</h3>
+  <ul>
+    <li><a href="https://www.haskell.org/documentation/" target="_blank" rel="noopener">Documentação em haskell.org</a></li>
+    <li><a href="https://learnyouahaskell.github.io" target="_blank" rel="noopener">Learn You a Haskell for Great Good!</a>: gratuito e didático (em inglês)</li>
+    <li><a href="https://hoogle.haskell.org" target="_blank" rel="noopener">Hoogle</a>: busque funções pelo tipo</li>
+    <li><a href="https://hackage.haskell.org" target="_blank" rel="noopener">Hackage</a>: bibliotecas</li>
+  </ul>
+</section>
+
+</main>
+  </div>
+</div>
+
+<footer><div class="wrap">Material da monitoria de Paradigmas de Programação · UEPB.</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

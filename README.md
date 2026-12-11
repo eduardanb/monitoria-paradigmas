@@ -7,3 +7,4 @@ Repositório dedicado aos materiais de apoio, exercícios e exemplos desenvolvid
 | Paradigma | Pasta | Conteúdo |
 | --- | --- | --- |
 | Lógico | [paradigma-logico](paradigma-logico/) | Prolog do zero à graduação: exemplos que rodam no navegador, quiz e exercícios |
+| Funcional | [paradigma-funcional](paradigma-funcional/) | Haskell do zero à graduação: exemplos executáveis, quiz e exercícios |
