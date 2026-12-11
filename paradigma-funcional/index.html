@@ -7,47 +7,34 @@
 <meta name="description" content="Guia de Haskell em português para quem nunca viu a linguagem, com exemplos executáveis, quiz e exercícios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
-<div class="barra-topo">
-  <header class="wrap topo">
-    <a class="logo" href="#">λ Haskell</a>
+<div class="wrap">
+  <header class="topo">
+    <a class="logo" href="#">Haskell</a>
     <nav>
       <a href="#o-que-e">Começar</a>
       <a href="#sintaxe">Fundamentos</a>
       <a href="#ordem-superior">Intermediário</a>
       <a href="#monads">Avançado</a>
-      <a class="destaque" href="#exercicios">Praticar</a>
+      <a href="../paradigma-logico/">Prolog →</a>
     </nav>
-    <a class="btn pequeno" href="#quiz">Quiz</a>
+    <a class="pill cheio" href="#quiz">Fazer o quiz</a>
   </header>
-</div>
-
-<div class="wrap">
-  <div class="aviso"><span class="selo">UEPB</span> Material da monitoria de Paradigmas de Programação. <a href="../paradigma-logico/">Ver também: Prolog →</a></div>
 
   <div class="hero">
-    <div>
-      <h1>Diga <em>o que</em> calcular, não como.</h1>
-      <p>Haskell explicado para quem nunca viu: do primeiro <code>dobro</code> até monads, com código que você edita e roda.</p>
-      <div class="botoes">
-        <a class="btn cta" href="#o-que-e">Começar a estudar</a>
-        <a class="btn" href="#exercicios">Exercícios</a>
-      </div>
-    </div>
-    <div class="editor" aria-hidden="true">
-      <header><span>aula.hs</span><span>Run</span></header>
-<pre><span class="t">quadradosPares</span> :: <span class="k">Int</span>
-<span class="t">quadradosPares</span> =
-  sum [ x * x
-      | x &lt;- [<span class="s">1</span>..<span class="s">10</span>]
-      , even x ]
-
-main = print quadradosPares</pre>
-      <div class="resultado">220</div>
+    <div class="float f1" aria-hidden="true"><b>função</b>dobro n = n * 2</div>
+    <div class="float f2" aria-hidden="true"><b>lista</b>[ x * x<br>&nbsp;&nbsp;| x &lt;- [1..10]<br>&nbsp;&nbsp;, even x ]</div>
+    <div class="float f3" aria-hidden="true"><b>ghci</b>ghci&gt; dobro 21</div>
+    <div class="float f4" aria-hidden="true"><b>resposta</b>42</div>
+    <h1>Diga o que calcular. <em>Não como.</em></h1>
+    <p>Um guia em português, para quem nunca viu Haskell, do primeiro <code>dobro</code> até monads, com código que você edita e roda.</p>
+    <div class="botoes">
+      <a class="pill cheio" href="#o-que-e">Começar a estudar</a>
+      <a class="pill" href="#exercicios">Ir para os exercícios</a>
     </div>
   </div>
 
@@ -87,6 +74,7 @@ main = print quadradosPares</pre>
 <main>
 
 <section id="o-que-e">
+  <p class="nivel">Começando</p>
   <h2>O que é Haskell?</h2>
   <div class="dica"><strong>Nunca viu Haskell? Comece aqui.</strong> Um <em>paradigma</em> é um jeito de pensar a solução. Em C ou Python você costuma dar ordens: "crie uma variável, repita, some". Em Haskell você <strong>descreve o resultado</strong> usando funções. Leia na ordem, tente adivinhar cada resposta e só depois clique em <em>Rodar</em>.</div>
   <p>Haskell é uma linguagem <strong>funcional pura</strong>: um programa é feito de funções como as da matemática. Em <code>f(x) = x + 1</code>, o mesmo <code>x</code> sempre dá o mesmo resultado, e nada mais muda no mundo.</p>
@@ -118,6 +106,7 @@ dobro n = n * 2</pre>
 </section>
 
 <section id="historia">
+  <p class="nivel">Começando</p>
   <h2>História e filosofia</h2>
   <p>No fim dos anos 70, a avaliação preguiçosa ganhou destaque nas pesquisas. Nos anos 80 surgiram várias linguagens funcionais (Miranda, Lazy ML, Orwell, Clean, Hope), sem um padrão comum. A mais usada, Miranda (1985), era proprietária. Faltava um padrão aberto.</p>
   <div class="tabela"><table>
@@ -145,7 +134,7 @@ dobro n = n * 2</pre>
     <li>Reduzir a diversidade entre linguagens funcionais.</li>
     <li>Basear-se em ideias sólidas de programação funcional.</li>
   </ol>
-  <div class="escura">
+  <div class="peach">
     <blockquote>"Escrever <em>o que</em> deve ser feito, e não como fazê-lo."</blockquote>
     <p>A filosofia da linguagem, em uma frase.</p>
   </div>
@@ -162,6 +151,7 @@ dobro n = n * 2</pre>
 </section>
 
 <section id="uso">
+  <p class="nivel">Começando</p>
   <h2>Vantagens, limitações e uso</h2>
   <div class="grade">
     <div class="card"><h3>Vantagens</h3><ul><li>Muitos erros aparecem antes de rodar</li><li>Comportamento previsível</li><li>Funções pequenas, fáceis de testar e combinar</li><li>Imutabilidade ajuda no paralelismo</li></ul></div>
@@ -171,6 +161,7 @@ dobro n = n * 2</pre>
 </section>
 
 <section id="primeiros-passos">
+  <p class="nivel">Começando</p>
   <h2>Primeiros passos</h2>
   <ol>
     <li><strong>Aqui na página:</strong> edite um exemplo e clique em <em>Rodar</em>. O código é compilado pelo serviço <a href="https://wandbox.org" target="_blank" rel="noopener">Wandbox</a>, então precisa de internet. Não escreva dados pessoais no código.</li>
@@ -200,6 +191,7 @@ ghci> :quit</pre>
 </section>
 
 <section id="sintaxe">
+  <p class="nivel">Fundamentos</p>
   <h2>Sintaxe e funções</h2>
   <p>Definir uma função é escrever uma equação: <em>nome, parâmetros, =, resultado</em>.</p>
   <pre class="solto">soma :: Int -> Int -> Int    -- assinatura: recebe dois Int, devolve um Int
@@ -244,6 +236,7 @@ imc peso altura
 </section>
 
 <section id="tipos">
+  <p class="nivel">Fundamentos</p>
   <h2>Tipos básicos</h2>
   <p>Todo valor tem um <strong>tipo</strong>, conferido antes de o programa rodar. Leia <code>::</code> como "tem o tipo".</p>
   <div class="tabela"><table>
@@ -283,6 +276,7 @@ error: No instance for (Num String) ...</pre>
 </section>
 
 <section id="listas">
+  <p class="nivel">Fundamentos</p>
   <h2>Listas e tuplas</h2>
   <p>Uma <strong>lista</strong> guarda vários valores do <em>mesmo tipo</em>. Ela é uma corrente: cada elo é um elemento ligado ao resto. <code>:</code> coloca um elemento na frente; <code>++</code> junta duas listas.</p>
   <pre class="solto">[1,2,3]  é o mesmo que  1 : 2 : 3 : []
@@ -310,6 +304,7 @@ trocar (a, b) = (b, a)</pre>
 </section>
 
 <section id="decisao">
+  <p class="nivel">Fundamentos</p>
   <h2>Decisões: if, guards e case</h2>
   <p><code>if</code> é uma <strong>expressão</strong>: sempre devolve um valor, por isso o <code>else</code> é obrigatório. Os <em>guards</em> (<code>|</code>) deixam várias condições mais legíveis, e <code>otherwise</code> pega o resto.</p>
   <pre data-q="maior 3 7||classifica (-5)||classifica 0||classifica 8||dia 1||dia 9">maior :: Int -> Int -> Int
@@ -330,6 +325,7 @@ dia n = case n of
 </section>
 
 <section id="recursao">
+  <p class="nivel">Fundamentos</p>
   <h2>Pattern matching e recursão</h2>
   <p><strong>Pattern matching</strong> é escrever uma equação para cada formato de entrada. O Haskell testa de cima para baixo e usa a primeira que encaixar.</p>
   <p>Como não há <code>for</code> nem <code>while</code>, a repetição é <strong>recursão</strong>: um <em>caso base</em> (onde parar) e um <em>passo</em> que reduz o problema.</p>
@@ -381,6 +377,7 @@ qs (p:xs) =
 </section>
 
 <section id="ordem-superior">
+  <p class="nivel">Intermediário</p>
   <h2>Funções de ordem superior</h2>
   <p>São funções que <strong>recebem ou devolvem funções</strong>. Elas substituem a maior parte dos laços.</p>
   <div class="tabela"><table>
@@ -415,6 +412,7 @@ total = sum $ map quadrado [1, 2, 3]</pre>
 </section>
 
 <section id="folds">
+  <p class="nivel">Intermediário</p>
   <h2>Folds: resumir uma lista</h2>
   <p>Um <strong>fold</strong> ("dobra") percorre a lista combinando os elementos num único valor. Você informa a operação, o valor inicial e a lista.</p>
   <pre class="solto">foldr (+) 0 [1,2,3]  =  1 + (2 + (3 + 0))    -- agrupa pela direita
@@ -430,6 +428,7 @@ meuMap f = foldr (\x resto -> f x : resto) []</pre>
 </section>
 
 <section id="preguica">
+  <p class="nivel">Intermediário</p>
   <h2>Avaliação preguiçosa</h2>
   <p>Uma expressão só é calculada quando o resultado é necessário. Por isso existem <strong>listas infinitas</strong>: você usa só um pedaço.</p>
   <pre data-q="take 5 [1..]||take 8 fibs||takeWhile (&lt; 40) quadrados||take 10 primos||take 5 (cycle [1, 2])||fst (1, undefined)">fibs :: [Integer]
@@ -444,6 +443,7 @@ primos = crivo [2..]
 </section>
 
 <section id="dados">
+  <p class="nivel">Intermediário</p>
   <h2>Criando seus tipos</h2>
   <p><code>data</code> cria um tipo novo. Cada opção é um <strong>construtor</strong>, que pode carregar valores. Isso se chama <em>tipo algébrico</em>.</p>
   <pre data-q="area (Retangulo 3 4)||area (Circulo 1)||Circulo 2||map area formas">data Forma
@@ -495,6 +495,7 @@ arvore = foldr inserir Vazia [4, 8, 1, 3, 5 :: Int]</pre>
 </section>
 
 <section id="maybe">
+  <p class="nivel">Intermediário</p>
   <h2>Maybe e Either</h2>
   <p>Em vez de <code>null</code> ou de travar, o tipo avisa que algo pode dar errado. <code>Maybe</code> é uma caixa que está <strong>cheia</strong> (<code>Just</code>) ou <strong>vazia</strong> (<code>Nothing</code>). <code>Either</code> explica o erro: <code>Left</code> é a falha e <code>Right</code>, o sucesso.</p>
   <pre data-q="divide 10 2||divide 1 0||mostra (divide 9 3)||parse &quot;&quot;||parse &quot;abc&quot;||lookup 2 [(1, &quot;um&quot;), (2, &quot;dois&quot;)]">divide :: Int -> Int -> Maybe Int
@@ -512,6 +513,7 @@ parse s  = Right (length s)</pre>
 </section>
 
 <section id="classes">
+  <p class="nivel">Intermediário</p>
   <h2>Type classes</h2>
   <p>Uma <strong>type class</strong> é um conjunto de operações que um tipo pode oferecer, parecida com uma interface. <code>Num a =></code> se lê "desde que <code>a</code> seja um número".</p>
   <div class="tabela"><table>
@@ -544,6 +546,7 @@ instance Monoid Total where
 </section>
 
 <section id="modulos">
+  <p class="nivel">Avançado</p>
   <h2>Módulos, textos e Map</h2>
   <p>Um <strong>módulo</strong> é uma caixa de funções prontas, trazida com <code>import</code>. <code>Data.Map</code> é um dicionário imutável (chave → valor).</p>
   <pre data-q="sort [3, 1, 2]||nub [1, 1, 2]||group (sort &quot;banana&quot;)||words &quot;oi mundo&quot;||unwords [&quot;a&quot;, &quot;b&quot;]||map toUpper &quot;uepb&quot;||Map.lookup &quot;ana&quot; notas||Map.toList (Map.insert &quot;eva&quot; 8 notas)||contar &quot;banana&quot;">import Data.List (sort, group, nub)
@@ -557,6 +560,7 @@ contar s = Map.toList (Map.fromListWith (+) [(c, 1) | c &lt;- s])</pre>
 </section>
 
 <section id="io">
+  <p class="nivel">Avançado</p>
   <h2>Entrada e saída (IO)</h2>
   <p>Como tratar a tela e o teclado numa linguagem pura? Um valor <code>IO a</code> é uma <strong>ação</strong>: uma receita que, quando executada, faz algo e produz um <code>a</code>. O <code>main</code> é a ação que o programa executa.</p>
   <ul>
@@ -576,6 +580,7 @@ main = do
 </section>
 
 <section id="functor">
+  <p class="nivel">Avançado</p>
   <h2>Functor e Applicative</h2>
   <p>Imagine um valor dentro de uma caixa (<code>Maybe</code>, lista, <code>IO</code>). <strong>Functor</strong> permite aplicar uma função ao conteúdo sem abrir a caixa, com <code>fmap</code> ou <code>&lt;$&gt;</code>. <strong>Applicative</strong> combina várias caixas com <code>&lt;*&gt;</code>.</p>
   <pre data-q="fmap (+1) (Just 2)||(+1) &lt;$> Nothing||(*10) &lt;$> [1, 2]||(+) &lt;$> Just 2 &lt;*> Just 3||(+) &lt;$> Just 2 &lt;*> Nothing||pure 5 :: Maybe Int||dobrarTudo (Caixa 4)">data Caixa a = Caixa a deriving Show
@@ -587,6 +592,7 @@ dobrarTudo = fmap (*2)</pre>
 </section>
 
 <section id="monads">
+  <p class="nivel">Avançado</p>
   <h2>Monads, sem mistério</h2>
   <p>Uma <strong>monad</strong> é um jeito de <strong>encadear passos que têm um contexto</strong>: podem falhar, ter várias respostas ou mexer com o mundo. O operador <code>&gt;&gt;=</code> pega o resultado de um passo e entrega ao próximo, cuidando do contexto.</p>
   <p>Com <code>Maybe</code>: se um passo der <code>Nothing</code>, os seguintes são pulados.</p>
@@ -614,6 +620,7 @@ pares = do
 </section>
 
 <section id="concorrencia">
+  <p class="nivel">Avançado</p>
   <h2>Concorrência</h2>
   <p><code>forkIO</code> inicia uma tarefa leve, e uma <code>MVar</code> é uma caixinha para as tarefas trocarem valores com segurança. Como os dados são imutáveis, há menos disputas.</p>
   <pre data-q="main">import Control.Concurrent
@@ -627,6 +634,7 @@ main = do
 </section>
 
 <section id="erros">
+  <p class="nivel">Praticar</p>
   <h2>Erros comuns</h2>
   <div class="tabela"><table>
     <tr><th>Mensagem ou sintoma</th><th>Causa provável</th></tr>
@@ -642,12 +650,14 @@ main = do
 </section>
 
 <section id="quiz">
+  <p class="nivel">Praticar</p>
   <h2>Quiz</h2>
   <div id="quiz-lista"></div>
   <p id="placar" aria-live="polite"></p>
 </section>
 
 <section id="exercicios">
+  <p class="nivel">Praticar</p>
   <h2>Exercícios</h2>
   <p>Escreva sua solução aqui, rode e só depois abra a resposta.</p>
   <pre data-q="dobraLista [1, 2, 3]">dobraLista :: [Int] -> [Int]
@@ -697,6 +707,7 @@ avalia (Divi a b) = do
 </section>
 
 <section id="glossario">
+  <p class="nivel">Revisão</p>
   <h2>Glossário e fontes</h2>
   <p><strong>Resumo:</strong> funções puras e imutabilidade tornam o código previsível; tipos fortes pegam erros cedo; a preguiça calcula só o necessário; e no lugar de laços há recursão, pattern matching e funções de ordem superior.</p>
   <div class="tabela"><table>

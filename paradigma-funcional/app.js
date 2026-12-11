@@ -49,7 +49,7 @@ function el(tag, classe, texto) {
 }
 
 // Transforma cada <pre data-q="..."> em um exemplo editável e executável.
-document.querySelectorAll('pre[data-q]').forEach((pre, n) => {
+document.querySelectorAll('pre[data-q]').forEach(pre => {
   const consultas = pre.dataset.q.split('||');
   const temMain = /^main\s*(::|=)/m.test(pre.textContent);
   const caixa = el('div', 'ex');
@@ -58,8 +58,8 @@ document.querySelectorAll('pre[data-q]').forEach((pre, n) => {
   pre.spellcheck = false;
   pre.setAttribute('aria-label', 'Programa Haskell editável');
 
-  const cabeca = el('header');
-  const copiar = el('button', 'btn pequeno', 'Copiar');
+  const cabeca = el('div', 'barra');
+  const copiar = el('button', 'pill mini', 'Copiar código');
   copiar.type = 'button';
   copiar.onclick = async () => {
     try {
@@ -68,9 +68,9 @@ document.querySelectorAll('pre[data-q]').forEach((pre, n) => {
     } catch {
       copiar.textContent = 'Use Ctrl+C';
     }
-    setTimeout(() => (copiar.textContent = 'Copiar'), 1800);
+    setTimeout(() => (copiar.textContent = 'Copiar código'), 1800);
   };
-  cabeca.append(el('span', '', `exemplo${n + 1}.hs`), copiar);
+  cabeca.append(copiar);
 
   const console_ = el('div', 'console');
   const form = el('form', 'linha');
@@ -78,7 +78,7 @@ document.querySelectorAll('pre[data-q]').forEach((pre, n) => {
   campo.value = consultas[0];
   campo.setAttribute('aria-label', 'Expressão Haskell');
   campo.spellcheck = false;
-  const botao = el('button', 'btn escuro', 'Rodar');
+  const botao = el('button', 'pill mini cheio', 'Rodar');
   if (temMain) form.append(botao);
   else form.append(el('span', '', 'ghci>'), campo, botao);
   const saida = el('pre', 'saida');
@@ -117,7 +117,7 @@ document.querySelectorAll('pre[data-q]').forEach((pre, n) => {
     console_.append(chips);
   }
   console_.append(saida);
-  caixa.append(cabeca, pre, console_);
+  caixa.append(pre, cabeca, console_);
 });
 
 // Quiz: [pergunta, opções, índice da certa, explicação]
