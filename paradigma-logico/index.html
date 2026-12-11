@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prolog do zero à graduação · Monitoria de Paradigmas UEPB</title>
+<meta name="description" content="Guia de Prolog em português, com exemplos que rodam no navegador, quiz e exercícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topo">
+    <a class="logo" href="#">Prolog</a>
+    <nav>
+      <a href="#o-que-e">Começar</a>
+      <a href="#fatos">Fundamentos</a>
+      <a href="#recursao">Intermediário</a>
+      <a href="#clp">Avançado</a>
+    </nav>
+    <a class="pill cheio" href="#quiz">Fazer o quiz</a>
+  </header>
+
+  <div class="hero">
+    <div class="float f1" aria-hidden="true"><b>fatos</b>pai(joao, maria).<br>pai(maria, ana).</div>
+    <div class="float f2" aria-hidden="true"><b>regra</b>avo(X, Y) :-<br>&nbsp;&nbsp;pai(X, Z),<br>&nbsp;&nbsp;pai(Z, Y).</div>
+    <div class="float f3" aria-hidden="true"><b>consulta</b>?- avo(Quem, ana).</div>
+    <div class="float f4" aria-hidden="true"><b>resposta</b>Quem = joao.</div>
+    <h1>Diga o que é verdade. <em>O Prolog procura.</em></h1>
+    <p>Um guia em português, do primeiro fato até CLP, DCG e meta-interpretadores, com exemplos que rodam aqui mesmo.</p>
+    <div class="botoes">
+      <a class="pill cheio" href="#o-que-e">Começar a estudar</a>
+      <a class="pill" href="#exercicios">Ir para os exercícios</a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="indice" aria-label="Índice">
+      <p>Começando</p>
+      <a href="#o-que-e">O que é Prolog</a>
+      <a href="#historia">História</a>
+      <a href="#primeiros-passos">Primeiros passos</a>
+      <p>Fundamentos</p>
+      <a href="#fatos">Fatos, regras e consultas</a>
+      <a href="#termos">Termos e tipos</a>
+      <a href="#unificacao">Unificação</a>
+      <a href="#backtracking">Busca e backtracking</a>
+      <a href="#aritmetica">Aritmética e comparação</a>
+      <p>Intermediário</p>
+      <a href="#recursao">Recursão</a>
+      <a href="#listas">Listas</a>
+      <a href="#controle">Cut, negação e se-então</a>
+      <a href="#coletar">Coletar respostas</a>
+      <a href="#entrada-saida">Entrada e saída</a>
+      <p>Avançado</p>
+      <a href="#acumuladores">Acumuladores</a>
+      <a href="#grafos">Grafos e busca</a>
+      <a href="#clp">Restrições (CLP)</a>
+      <a href="#dcg">Gramáticas (DCG)</a>
+      <a href="#dinamico">Base dinâmica e tabling</a>
+      <a href="#meta">Metaprogramação</a>
+      <p>Praticar</p>
+      <a href="#erros">Erros comuns</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#glossario">Glossário e fontes</a>
+    </nav>
+
+<main>
+
+<section id="o-que-e">
+  <p class="nivel">Começando</p>
+  <h2>O que é Prolog?</h2>
+<div class="card"><h3>Nunca viu Prolog? Leia isto primeiro</h3>
+<p>Um <strong>paradigma de programação</strong> é um jeito de pensar a solução de um problema. Em C ou Python você normalmente pensa: "faça isto, depois aquilo". Em Prolog você pensa: "o que é verdade neste problema?".</p>
+<p>Imagine um detetive. Você entrega a ele as pistas (<em>fatos</em>) e as formas de tirar conclusões (<em>regras</em>). Depois faz uma pergunta (<em>consulta</em>), e ele vasculha as pistas até achar a resposta.</p>
+<p><strong>Como estudar aqui:</strong> siga a ordem do índice. Em cada exemplo, leia o código, tente adivinhar a resposta, clique em <em>Rodar</em> e compare. Depois mude algo e rode de novo.</p></div>
+  <p><strong>Prolog</strong> vem do francês <em>PROgrammation en LOGique</em>, programação em lógica. É uma linguagem <strong>declarativa</strong>: em vez de escrever o passo a passo, você descreve o que é verdade e faz perguntas.</p>
+  <div class="grade">
+    <div class="card"><h3>Imperativo (Python)</h3><pre>def avo(x, y):
+    for z in pessoas:
+        if pai(x, z) and pai(z, y):
+            return True
+    return False</pre><p>Um procedimento, usado em um só sentido: responde sim ou não.</p></div>
+    <div class="card"><h3>Lógico (Prolog)</h3><pre>avo(X, Y) :-
+    pai(X, Z),
+    pai(Z, Y).</pre><p>Uma relação: responde "X é avô de Y?" e também "quem é avô de Ana?".</p></div>
+  </div>
+  <h3>Os 5 pilares</h3>
+  <div class="tabela"><table>
+    <tr><th>Pilar</th><th>Em uma frase</th></tr>
+    <tr><td>Fatos e regras</td><td>O programa é uma base de conhecimento.</td></tr>
+    <tr><td>Unificação</td><td>Casar termos e ligar variáveis.</td></tr>
+    <tr><td>Backtracking</td><td>Busca com retrocesso automático.</td></tr>
+    <tr><td>Recursão</td><td>É assim que se repete: não há <code>for</code> nem <code>while</code> como em C.</td></tr>
+    <tr><td>Relações</td><td>Uma regra, várias perguntas.</td></tr>
+  </table></div>
+  <div class="peach">
+    <blockquote>Algoritmo = Lógica + Controle</blockquote>
+    <p>Robert Kowalski, 1979. A lógica diz o que é verdade no problema; o controle é a estratégia de busca, que o Prolog já faz por você.</p>
+  </div>
+<h3>Objetivos da linguagem</h3>
+<ol>
+<li>Representar conhecimento como fatos e regras.</li>
+<li>Deixar a busca da solução por conta do sistema.</li>
+<li>Tratar símbolos e linguagem natural com facilidade.</li>
+<li>Aproximar a programação da lógica formal.</li>
+<li>Responder consultas em várias direções sobre a mesma base.</li>
+</ol>
+<h3>Estilos que o Prolog suporta</h3>
+<p>O principal é a <strong>programação em lógica</strong>, mas ele também permite:</p>
+<div class="tabela"><table>
+<tr><th>Estilo</th><th>Em palavras simples</th></tr>
+<tr><td>Declarativa</td><td>Você descreve o que é verdade, não os passos</td></tr>
+<tr><td>Com restrições (CLP)</td><td>Você declara condições, como X + Y = 7, e o sistema acha os valores</td></tr>
+<tr><td>Simbólica e IA</td><td>Trabalha com símbolos, regras e conhecimento, não só com números</td></tr>
+<tr><td>Metaprogramação</td><td>Programas são dados: um programa pode ler ou criar programas</td></tr>
+<tr><td>Não determinística</td><td>A mesma pergunta pode ter várias respostas</td></tr>
+</table></div>
+</section>
+
+<section id="historia">
+  <p class="nivel">Começando</p>
+  <h2>De onde ele veio</h2>
+  <div class="tabela"><table>
+    <tr><th>Ano</th><th>O que aconteceu</th></tr>
+    <tr><td>1965</td><td>J. A. Robinson publica o <strong>princípio da resolução</strong>, base da prova automática.</td></tr>
+    <tr><td>1972</td><td>Alain Colmerauer e Philippe Roussel criam o Prolog em Marselha, para processar linguagem natural.</td></tr>
+    <tr><td>1974</td><td>Robert Kowalski formula a leitura procedural da lógica: uma cláusula também é um procedimento.</td></tr>
+    <tr><td>1977</td><td>David H. D. Warren cria em Edimburgo um compilador eficiente (DEC-10). Prolog fica prático.</td></tr>
+    <tr><td>1982–1992</td><td>O Japão aposta em programação lógica no projeto da Quinta Geração.</td></tr>
+    <tr><td>1983</td><td>Warren Abstract Machine (WAM), base de muitos compiladores até hoje.</td></tr>
+    <tr><td>1987</td><td>Surge o SWI-Prolog, de Jan Wielemaker, hoje o mais usado.</td></tr>
+    <tr><td>1995</td><td>Padrão ISO (ISO/IEC 13211-1).</td></tr>
+    <tr><td>2011</td><td>O IBM Watson usa Prolog em parte da análise das perguntas.</td></tr>
+  </table></div>
+  <h3>Onde é usado</h3>
+  <p>Inteligência artificial simbólica, sistemas especialistas, linguagem natural, planejamento e agendamento, verificação e regras de negócio. A primeira implementação de Erlang foi feita em Prolog, e o Datalog, usado em bancos de dados dedutivos, é um parente próximo.</p>
+  <h3>Vantagens e limitações</h3>
+  <div class="grade">
+    <div class="card"><h3>Brilha em</h3><ul><li>Regras e problemas de busca em poucas linhas</li><li>Símbolos, texto, árvores e grafos</li><li>Prototipagem rápida</li></ul></div>
+    <div class="card"><h3>Sofre com</h3><ul><li>Cálculo numérico pesado</li><li>Ordem das cláusulas e cut exigem cuidado</li><li>Comunidade e mercado menores</li></ul></div>
+  </div>
+<h3>Quem está por trás</h3>
+<div class="tabela"><table>
+<tr><th>Pessoa</th><th>Contribuição</th></tr>
+<tr><td>Alain Colmerauer</td><td>Pesquisador em Marselha; criou o Prolog, com foco em linguagem natural</td></tr>
+<tr><td>Philippe Roussel</td><td>Cocriador e autor do primeiro interpretador</td></tr>
+<tr><td>Robert Kowalski</td><td>Deu a base teórica: a interpretação procedural da lógica</td></tr>
+<tr><td>David H. D. Warren</td><td>Criou o compilador para o DEC-10 e a WAM</td></tr>
+</table></div>
+</section>
+
+<section id="primeiros-passos">
+  <p class="nivel">Começando</p>
+  <h2>Primeiros passos</h2>
+  <p>Você tem três caminhos:</p>
+  <ol>
+    <li><strong>Aqui na página:</strong> edite o código de qualquer exemplo e clique em <em>Rodar</em>. Na primeira vez o Prolog é baixado, então espere um pouco.</li>
+    <li><strong>No navegador:</strong> <a href="https://swish.swi-prolog.org" target="_blank" rel="noopener">SWISH</a>, sem instalar nada.</li>
+    <li><strong>No computador:</strong> instale o <a href="https://www.swi-prolog.org/download/stable" target="_blank" rel="noopener">SWI-Prolog</a> (gratuito). Há também o GNU Prolog e o SICStus (comercial).</li>
+  </ol>
+  <pre data-q="main.">% Salve como ola.pl
+main :-
+    write('Olá, Prolog!'),
+    nl.</pre>
+  <p>No terminal:</p>
+  <pre class="solto">$ swipl ola.pl
+?- main.
+Olá, Prolog!
+true.</pre>
+  <div class="tabela"><table>
+    <tr><th>No terminal do swipl</th><th>Para quê</th></tr>
+    <tr><td><code>[ola].</code> ou <code>consult('ola.pl').</code></td><td>Carregar um arquivo</td></tr>
+    <tr><td><code>make.</code></td><td>Recarregar o que você editou</td></tr>
+    <tr><td><code>;</code></td><td>Pedir a próxima resposta</td></tr>
+    <tr><td><code>trace.</code></td><td>Acompanhar a execução passo a passo</td></tr>
+    <tr><td><code>help(append).</code></td><td>Ver a documentação</td></tr>
+    <tr><td><code>halt.</code></td><td>Sair</td></tr>
+  </table></div>
+</section>
+
+<section id="fatos">
+  <p class="nivel">Fundamentos</p>
+  <h2>Fatos, regras e consultas</h2>
+<p>Tudo começa com três ideias. Um <strong>fato</strong> registra uma informação. Uma <strong>regra</strong> ensina a deduzir informações novas. Uma <strong>consulta</strong> pergunta algo ao Prolog.</p>
+<h3>Anatomia de um fato</h3>
+<pre class="solto">pai ( joao , maria ) .
+ │      │      │     └─ ponto final
+ │      │      └─ 2º argumento
+ │      └─ 1º argumento
+ └─ nome da relação (predicado)</pre>
+<p>Quem escreve o programa decide o significado da ordem dos argumentos. Aqui combinamos que o primeiro é o pai e o segundo é o filho. O Prolog não sabe o que é um pai: ele só compara símbolos.</p>
+<ul>
+<li>Nomes de pessoas começam com <strong>minúscula</strong> porque são constantes. <code>Joao</code>, com maiúscula, seria uma variável.</li>
+<li>Não deixe espaço entre o nome e o parêntese.</li>
+<li>Tudo depois de <code>%</code> é comentário. Comentários longos ficam entre <code>/*</code> e <code>*/</code>.</li>
+</ul>
+  <ul>
+    <li><strong>Fato:</strong> algo verdadeiro. <code>pai(joao, maria).</code> lê-se "João é pai de Maria".</li>
+    <li><strong>Regra:</strong> conclusão com condições. <code>:-</code> lê-se "se"; a vírgula lê-se "e".</li>
+    <li><strong>Consulta:</strong> a pergunta, digitada depois de <code>?-</code>.</li>
+    <li>Toda cláusula termina com <strong>ponto final</strong>.</li>
+  </ul>
+  <pre data-q="pai(joao, X).||avo(joao, ana).||avo(Quem, ana).||avo(ana, _).||irmao(pedro, Quem).">% fatos
+pai(joao, maria).
+pai(joao, pedro).
+pai(maria, ana).
+
+% regra: X é avô de Y se X é pai de Z e Z é pai de Y
+avo(X, Y) :-
+    pai(X, Z),
+    pai(Z, Y).
+
+% irmãos têm o mesmo pai e são pessoas diferentes
+irmao(X, Y) :-
+    pai(P, X),
+    pai(P, Y),
+    X \= Y.</pre>
+<div class="card"><h3>Entendendo o exemplo, linha por linha</h3>
+<ul>
+<li><code>pai(joao, X).</code> pergunta "de quem João é pai?". O Prolog procura fatos que combinem e responde uma pessoa de cada vez. O <code>;</code> significa "ou também".</li>
+<li><code>avo(joao, ana).</code> é pergunta de sim ou não. O Prolog usa a regra e precisa achar um Z no meio: Maria. Responde <code>true</code>.</li>
+<li><code>avo(Quem, ana).</code> usa a <em>mesma regra</em> para descobrir o avô.</li>
+<li><code>avo(ana, _).</code> pergunta se Ana é avó de alguém. O <code>_</code> quer dizer "qualquer um".</li>
+<li><code>irmao(pedro, Quem).</code> <code>\=</code> significa "não unifica com", ou seja, são diferentes. Sem isso, Pedro seria irmão de si mesmo.</li>
+</ul>
+<p>Uma variável vale apenas <strong>dentro da cláusula</strong> em que aparece. O <code>X</code> de <code>avo</code> e o <code>X</code> de <code>irmao</code> não têm relação.</p></div>
+<h3>Como ler uma regra</h3>
+<pre class="solto">avo(X, Y)  :-   pai(X, Z) ,  pai(Z, Y) .
+   cabeça   se      meta     e    meta
+(conclusão)     └──────── corpo ─────────┘</pre>
+<p>Um mesmo predicado pode ter várias cláusulas. Várias cláusulas funcionam como um <strong>"ou"</strong>: basta uma dar certo.</p>
+<pre data-q="animal(Quem).||animal(rex).||animal(nemo).">cachorro(rex).
+gato(mimi).
+
+animal(X) :- cachorro(X).
+animal(X) :- gato(X).</pre>
+  <p>Neste exemplo simplificado, <code>pai</code> vale para pai ou mãe, por isso Maria também aparece como pai de Ana.</p>
+  <div class="dica"><strong>false não é "mentira".</strong> Significa "não consegui provar com o que está na base". É a <em>hipótese do mundo fechado</em>.</div>
+  <h3>Outro exemplo: lojinha</h3>
+  <pre data-q="preco(caneta, P).||caro(P).||preco(Produto, 12).">preco(caneta, 2.5).
+preco(caderno, 12).
+preco(mochila, 80).
+
+caro(Produto) :-
+    preco(Produto, Valor),
+    Valor > 50.</pre>
+  <p>Repare em <code>preco(Produto, 12)</code>: perguntamos o nome a partir do preço. A mesma relação responde nos dois sentidos.</p>
+</section>
+
+<section id="termos">
+  <p class="nivel">Fundamentos</p>
+  <h2>Tudo é termo</h2>
+  <p>Prolog tem tipagem dinâmica: você não declara tipos, e todo dado é um <strong>termo</strong>.</p>
+  <div class="tabela"><table>
+    <tr><th>Termo</th><th>Exemplo</th><th>Em palavras simples</th></tr>
+    <tr><td>Átomo</td><td><code>maria</code>, <code>'Olá mundo'</code></td><td>Constante: começa com minúscula ou fica entre aspas simples</td></tr>
+    <tr><td>Número</td><td><code>42</code>, <code>3.14</code></td><td>No SWI, inteiros não têm limite de tamanho</td></tr>
+    <tr><td>Variável</td><td><code>X</code>, <code>Resto</code>, <code>_</code></td><td>Começa com maiúscula ou <code>_</code></td></tr>
+    <tr><td>Composto</td><td><code>livro(titulo, autor(ana))</code></td><td>Um nome (funtor) com argumentos, que podem ser outros termos</td></tr>
+    <tr><td>Lista</td><td><code>[1, 2, 3]</code>, <code>[H|T]</code></td><td>Sequência ordenada</td></tr>
+    <tr><td>String</td><td><code>"texto"</code></td><td>Aspas duplas (SWI-Prolog 7 ou superior)</td></tr>
+  </table></div>
+  <p>A <strong>aridade</strong> é o número de argumentos: <code>pai/2</code> é o predicado <code>pai</code> com dois.</p>
+  <pre data-q="atom(maria).||number(4.5).||var(X).||functor(pai(joao, maria), Nome, Aridade).||pai(joao, maria) =.. L.||idade_de(Quem).">idade(ana, 20).
+
+% _ é a variável anônima: "não me importa o valor"
+idade_de(Pessoa) :- idade(Pessoa, _).</pre>
+<h3>Átomo, string ou variável?</h3>
+<div class="tabela"><table>
+<tr><th>Escrita</th><th>O que é</th></tr>
+<tr><td><code>ana</code></td><td>átomo</td></tr>
+<tr><td><code>Ana</code></td><td>variável</td></tr>
+<tr><td><code>'Ana'</code></td><td>átomo que começa com maiúscula</td></tr>
+<tr><td><code>"Ana"</code></td><td>string (texto)</td></tr>
+<tr><td><code>_Ana</code></td><td>variável cujo valor não interessa mostrar</td></tr>
+</table></div>
+<p>Predicados úteis para texto: <code>atom_length</code> conta letras, <code>atom_concat</code> junta, <code>upcase_atom</code> põe em maiúsculas e <code>atomic_list_concat</code> junta ou separa.</p>
+<pre data-q="atom_length(prolog, N).||atom_concat(pro, log, X).||atom_concat(Ini, Fim, ab).||upcase_atom(uepb, X).||atomic_list_concat(Partes, '-', 'a-b-c').||atom_number('42', N).||string_chars(&quot;oi&quot;, L).">% Predicados prontos: teste as consultas.</pre>
+<h3>Operadores também são termos</h3>
+<p><code>2 + 3 * 4</code> é só um jeito bonito de escrever <code>+(2, *(3, 4))</code>. O mesmo vale para <code>nome-ana</code>, que é o termo <code>-(nome, ana)</code>, muito usado como par chave e valor. O SWI-Prolog ainda oferece <strong>dicionários</strong>, como <code>_{nome: "Ana"}</code>, que não fazem parte do padrão ISO.</p>
+<pre data-q="X = +(2, *(3, 4)).||2 + 3 * 4 = A + B.||P = nome-ana, P = Chave-Valor.">% Veja a estrutura por trás dos operadores.</pre>
+</section>
+
+<section id="unificacao">
+  <p class="nivel">Fundamentos</p>
+  <h2>Unificação</h2>
+  <p><strong>Unificar é encontrar valores para as variáveis que deixem dois termos idênticos.</strong> Pense num quebra-cabeça: quais peças fazem os dois lados encaixarem?</p>
+  <ul>
+    <li>Átomos e números só unificam com eles mesmos.</li>
+    <li>Uma variável livre unifica com qualquer coisa e fica ligada a ela.</li>
+    <li>Compostos unificam se têm o mesmo funtor, a mesma aridade e argumentos que unificam, um a um.</li>
+  </ul>
+  <pre data-q="pai(X, maria) = pai(joao, Y).||ponto(X, 2) = ponto(1, Y).||f(a) = g(a).||X = Y, Y = prolog.||f(X, X) = f(a, b).||data(D, M, 2026) = data(11, 12, A).">% Não é preciso programa: teste as consultas abaixo.</pre>
+  <div class="dica"><strong><code>=</code> não é atribuição.</strong> Uma variável ligada não muda de valor dentro da mesma solução. <code>X = 1, X = 2.</code> dá <code>false</code>.</div>
+<h3>Passo a passo de uma unificação</h3>
+<p>Tomando <code>pai(X, maria) = pai(joao, Y)</code>:</p>
+<ol>
+<li>Os dois lados são <code>pai</code> com 2 argumentos? Sim.</li>
+<li>1º argumento: <code>X</code> está livre, então <code>X = joao</code>.</li>
+<li>2º argumento: <code>Y</code> está livre, então <code>Y = maria</code>.</li>
+<li>Todos combinaram: sucesso.</li>
+</ol>
+<p>É assim que o Prolog <strong>passa parâmetros</strong>: ao chamar um predicado, ele unifica a consulta com a cabeça da cláusula. Por isso um mesmo argumento pode servir de entrada ou de saída.</p>
+<div class="dica"><strong>Para a graduação: occurs check.</strong> Por padrão, <code>X = f(X)</code> não falha: cria um termo cíclico. Se precisar da unificação logicamente correta, use <code>unify_with_occurs_check/2</code>, que neste caso responde <code>false</code>.</div>
+<pre data-q="unify_with_occurs_check(X, f(X)).||unify_with_occurs_check(X, f(a)).">% Compare as duas consultas.</pre>
+</section>
+
+<section id="backtracking">
+  <p class="nivel">Fundamentos</p>
+  <h2>Como o Prolog responde</h2>
+  <p>Para provar uma meta, o Prolog usa <strong>resolução SLD</strong> com busca em profundidade:</p>
+  <ol>
+    <li>Pega a meta mais à esquerda.</li>
+    <li>Procura, <strong>de cima para baixo</strong>, uma cláusula cuja cabeça unifique com ela.</li>
+    <li>Troca a meta pelo corpo da cláusula e repete.</li>
+    <li>Se travar, <strong>volta</strong> ao último ponto de escolha e tenta a próxima alternativa. Isso é o <em>backtracking</em>.</li>
+  </ol>
+  <pre data-q="pode_sair(Quem).||pai(X, Y).">aluno(ana).
+aluno(rui).
+aluno(eva).
+
+estudou(rui).
+estudou(eva).
+
+pode_sair(X) :- aluno(X), estudou(X).
+
+pai(joao, maria).
+pai(maria, ana).</pre>
+  <p>A busca de <code>pode_sair(Quem)</code>, como uma árvore:</p>
+  <pre class="solto">pode_sair(Quem)
+└─ aluno(Quem), estudou(Quem)
+   ├─ Quem = ana → estudou(ana)  ✗ volta
+   ├─ Quem = rui → estudou(rui)  ✓ resposta
+   └─ Quem = eva → estudou(eva)  ✓ resposta</pre>
+  <p>Para ver isso ao vivo no terminal, digite <code>trace.</code> antes da consulta. Você verá as portas <code>Call</code>, <code>Exit</code>, <code>Redo</code> e <code>Fail</code>.</p>
+<h3>Lendo o resultado do trace</h3>
+<div class="tabela"><table>
+<tr><th>Porta</th><th>Significa</th></tr>
+<tr><td><code>Call</code></td><td>Vou tentar provar esta meta</td></tr>
+<tr><td><code>Exit</code></td><td>Consegui</td></tr>
+<tr><td><code>Redo</code></td><td>Voltei para procurar outra resposta</td></tr>
+<tr><td><code>Fail</code></td><td>Não há mais como provar</td></tr>
+</table></div>
+<h3>A ordem muda a ordem das respostas</h3>
+<p>Do ponto de vista lógico, trocar fatos de lugar não muda o que é verdade. Mas muda a ordem em que as respostas aparecem e, em regras recursivas, pode decidir se o programa termina.</p>
+<pre data-q="par(X, Y).">letra(a).
+letra(b).
+numero(1).
+numero(2).
+
+% para cada letra, tenta todos os números
+par(L, N) :- letra(L), numero(N).</pre>
+</section>
+
+<section id="aritmetica">
+  <p class="nivel">Fundamentos</p>
+  <h2>Aritmética e comparação</h2>
+  <p>Contas só são feitas quando você pede. <code>2 + 3</code> é apenas um termo, até que <code>is</code> o avalie.</p>
+  <div class="tabela"><table>
+    <tr><th>Operador</th><th>O que faz</th></tr>
+    <tr><td><code>=</code></td><td>Unifica (não calcula)</td></tr>
+    <tr><td><code>is</code></td><td>Calcula o lado direito e unifica com o esquerdo</td></tr>
+    <tr><td><code>=:=</code> e <code>=\=</code></td><td>Compara valores numéricos: iguais e diferentes</td></tr>
+    <tr><td><code>==</code> e <code>\==</code></td><td>Os termos já são idênticos? (sem ligar variáveis)</td></tr>
+    <tr><td><code>&lt;</code> <code>&gt;</code> <code>=&lt;</code> <code>&gt;=</code></td><td>Comparação numérica. Atenção: é <code>=&lt;</code>, não <code>&lt;=</code></td></tr>
+  </table></div>
+  <pre data-q="X = 2 + 3.||X is 2 + 3.||2 + 3 =:= 5.||2 + 3 == 5.||media(7, 9, M).||par(10).||X is 7 // 2, Y is 7 mod 2.||X is Y + 1.">media(A, B, M) :- M is (A + B) / 2.
+
+par(N) :- 0 is N mod 2.</pre>
+  <div class="dica">No <code>is</code>, tudo do lado direito precisa já ter valor. Rode <code>X is Y + 1.</code> e veja o erro.</div>
+<div class="tabela"><table>
+<tr><th>Função</th><th>Resultado</th></tr>
+<tr><td><code>+ - * /</code></td><td>as quatro operações</td></tr>
+<tr><td><code>//</code> e <code>mod</code></td><td>divisão inteira e resto</td></tr>
+<tr><td><code>**</code> ou <code>^</code></td><td>potência</td></tr>
+<tr><td><code>abs, sqrt, max, min</code></td><td>valor absoluto, raiz, maior, menor</td></tr>
+</table></div>
+<pre data-q="X is 2 ^ 10.||X is sqrt(16).||X is max(3, 9) - abs(-2).||between(1, 4, N), Q is N * N.">% between/3 gera números inteiros de um intervalo.</pre>
+</section>
+
+<section id="recursao">
+  <p class="nivel">Intermediário</p>
+  <h2>Recursão</h2>
+<p><strong>Recursão</strong> é quando um predicado usa a si mesmo. Pense numa fila: "quantas pessoas há na minha frente?". Pergunte à pessoa da frente quantas há na frente dela e some 1. A primeira da fila responde zero.</p>
+<h3>Passo a passo: fatorial(3, F)</h3>
+<pre class="solto">fatorial(3, F)  →  precisa de fatorial(2, F1)   F is 3 * F1
+fatorial(2, F1) →  precisa de fatorial(1, F2)   F1 is 2 * F2
+fatorial(1, F2) →  precisa de fatorial(0, F3)   F2 is 1 * F3
+fatorial(0, F3) →  caso base: F3 = 1
+
+voltando:  F2 = 1,  F1 = 2,  F = 6</pre>
+  <p>Toda recursão tem um <strong>caso base</strong> (quando parar) e um <strong>passo recursivo</strong> (reduzir o problema).</p>
+  <pre data-q="fatorial(5, F).||fatorial(20, F).||fib(10, F).">fatorial(0, 1).
+fatorial(N, F) :-
+    N > 0,
+    N1 is N - 1,
+    fatorial(N1, F1),
+    F is N * F1.
+
+fib(0, 0).
+fib(1, 1).
+fib(N, F) :-
+    N > 1,
+    N1 is N - 1, N2 is N - 2,
+    fib(N1, F1), fib(N2, F2),
+    F is F1 + F2.</pre>
+  <h3>Recursão em relações: ancestrais</h3>
+  <pre data-q="ancestral(joao, Quem).||ancestral(Quem, bia).">pai(joao, maria).
+pai(maria, ana).
+pai(ana, bia).
+
+ancestral(A, D) :- pai(A, D).
+ancestral(A, D) :-
+    pai(A, X),
+    ancestral(X, D).</pre>
+  <div class="dica"><strong>A ordem importa.</strong> Se a regra recursiva começar chamando <code>ancestral</code> (recursão à esquerda), o Prolog pode chamar a si mesmo para sempre.</div>
+  <h3>Clássico: Torres de Hanói</h3>
+  <pre data-q="hanoi(3, esquerda, direita, meio).">hanoi(1, De, Para, _) :-
+    format("~w -> ~w~n", [De, Para]).
+hanoi(N, De, Para, Aux) :-
+    N > 1,
+    M is N - 1,
+    hanoi(M, De, Aux, Para),
+    hanoi(1, De, Para, _),
+    hanoi(M, Aux, Para, De).</pre>
+</section>
+
+<section id="listas">
+  <p class="nivel">Intermediário</p>
+  <h2>Listas</h2>
+<p>Uma lista guarda vários valores em ordem. Imagine uma pilha de pratos: você pega o de cima (<strong>cabeça</strong>) e sobra uma pilha menor (<strong>cauda</strong>). Repetindo isso, chega à pilha vazia, que é o caso base.</p>
+<pre class="solto">[a, b, c]
+ │  └───┴─ cauda: [b, c]   (sempre é uma lista)
+ └─ cabeça: a              (é um elemento)</pre>
+  <p><code>[H|T]</code> separa a <strong>cabeça</strong> (primeiro elemento) da <strong>cauda</strong> (a lista com o resto). <code>[]</code> é a lista vazia.</p>
+  <pre data-q="[H|T] = [1, 2, 3].||[A, B|Resto] = [a, b, c, d].||tamanho([a, b, c], N).||soma([1, 2, 3, 4], S).||pertence(X, [a, b, c]).||dobro([1, 2, 3], L).||ultimo(U, [a, b, c]).">tamanho([], 0).
+tamanho([_|T], N) :-
+    tamanho(T, N0),
+    N is N0 + 1.
+
+soma([], 0).
+soma([H|T], S) :-
+    soma(T, S0),
+    S is S0 + H.
+
+pertence(X, [X|_]).
+pertence(X, [_|T]) :- pertence(X, T).
+
+dobro([], []).
+dobro([H|T], [D|R]) :-
+    D is H * 2,
+    dobro(T, R).
+
+ultimo(X, [X]).
+ultimo(X, [_|T]) :- ultimo(X, T).</pre>
+<div class="card"><h3>Entendendo os predicados</h3>
+<ul>
+<li><code>tamanho</code>: a lista vazia tem 0; qualquer outra tem 1 mais o tamanho da cauda.</li>
+<li><code>soma</code>: a soma de nada é 0; senão, é a cabeça mais a soma da cauda.</li>
+<li><code>pertence</code>: X pertence se for a cabeça, ou se pertencer à cauda.</li>
+<li><code>dobro</code>: constrói uma lista nova, dobrando uma cabeça por vez.</li>
+<li><code>ultimo</code>: numa lista de um elemento, ele é o último; senão, procure na cauda.</li>
+</ul></div>
+  <h3>Uma relação, várias perguntas</h3>
+  <pre data-q="junta([1, 2], [3], L).||junta(X, Y, [1, 2]).||junta(X, [c], [a, b, c]).||junta(_, [X, Y|_], [a, b, c, d]).">junta([], L, L).
+junta([H|T], L, [H|R]) :-
+    junta(T, L, R).</pre>
+  <p>Duas linhas juntam listas, dividem listas e ainda encontram elementos vizinhos. É o <code>append/3</code> da biblioteca.</p>
+  <h3>Já vêm prontos</h3>
+  <pre data-q="length([a, b, c], N).||member(X, [a, b]).||reverse([1, 2, 3], R).||nth1(2, [a, b, c], E).||msort([3, 1, 2, 1], L).||sort([3, 1, 2, 1], L).||sum_list([1, 2, 3], S), max_list([1, 2, 3], M).||maplist([_X, _Y]>>(_Y is _X * _X), [1, 2, 3], Qs).">% Predicados da biblioteca: não precisa escrever nada.</pre>
+</section>
+
+<section id="controle">
+  <p class="nivel">Intermediário</p>
+  <h2>Cut, negação e se-então</h2>
+<p>Até aqui o Prolog tentou todas as alternativas sozinho. Agora você aprende a <strong>controlar</strong> essa busca: parar de procurar, negar uma condição e escolher entre caminhos.</p>
+  <h3>Cut (<code>!</code>)</h3>
+  <p>O cut descarta as alternativas que ficaram pendentes naquela cláusula, inclusive as outras cláusulas do mesmo predicado.</p>
+  <pre data-q="maximo(3, 7, M).||maximo(9, 4, M).||maximo(9, 4, 4).">maximo(X, Y, M) :-
+    X >= Y, !,
+    M = X.
+maximo(_, Y, Y).</pre>
+  <div class="dica"><strong>Pegadinha de prova.</strong> A versão <code>max(X, Y, X) :- X >= Y, !.</code> seguida de <code>max(_, Y, Y).</code> parece certa, mas <code>max(9, 4, 4)</code> responde <code>true</code>: a primeira cabeça nem unifica, então o cut não é alcançado. Unifique o resultado <strong>depois</strong> do cut, como acima.</div>
+  <p>Um cut que só poupa trabalho, sem mudar as respostas, é chamado de <em>verde</em>. Um cut que muda as respostas se for retirado é <em>vermelho</em>.</p>
+  <h3>Negação por falha (<code>\+</code>) e "ou" (<code>;</code>)</h3>
+  <pre data-q="fa(Quem).||sem_c(Quem).||\+ gosta(rui, prolog).||sem_c_errado(Quem).">gosta(ana, prolog).
+gosta(ana, haskell).
+gosta(rui, c).
+
+fa(P) :- gosta(P, prolog) ; gosta(P, haskell).
+
+pessoa(ana).
+pessoa(rui).
+
+sem_c(P) :- pessoa(P), \+ gosta(P, c).
+
+% negando antes de saber quem é P, o resultado muda
+sem_c_errado(P) :- \+ gosta(P, c), pessoa(P).</pre>
+  <p>Em <code>fa(Quem)</code>, Ana aparece duas vezes porque há duas maneiras de provar. Regra prática: só use <code>\+</code> quando as variáveis já tiverem valor.</p>
+  <h3>Se-então-senão</h3>
+  <pre data-q="situacao(8.0, S).||situacao(5.5, S).||situacao(2.0, S).">situacao(Nota, S) :-
+    (   Nota >= 7 -> S = aprovado
+    ;   Nota >= 4 -> S = final
+    ;   S = reprovado
+    ).</pre>
+  <p>As notas são apenas ilustrativas.</p>
+</section>
+
+<section id="coletar">
+  <p class="nivel">Intermediário</p>
+  <h2>Coletar todas as respostas</h2>
+<p>Normalmente as respostas chegam uma por vez. E se você quiser contar, somar ou ordenar todas? Estes predicados as juntam numa lista. A forma é <code>findall(O que guardar, Pergunta, Lista)</code>.</p>
+  <div class="tabela"><table>
+    <tr><th>Predicado</th><th>Sem respostas</th><th>Repetidos e ordem</th></tr>
+    <tr><td><code>findall/3</code></td><td>Devolve <code>[]</code></td><td>Mantém, na ordem encontrada</td></tr>
+    <tr><td><code>bagof/3</code></td><td>Falha</td><td>Mantém; agrupa pelas variáveis livres</td></tr>
+    <tr><td><code>setof/3</code></td><td>Falha</td><td>Remove e ordena; também agrupa</td></tr>
+  </table></div>
+  <pre data-q="findall(N, aluno(N, _, _), L).||findall(N-Nota, (aluno(N, _, Nota), Nota >= 7), L).||bagof(N, Nota^aluno(N, T, Nota), L).||setof(Nota, N^T^aluno(N, T, Nota), L).||aggregate_all(count, aluno(_, _, _), Q).||aggregate_all(max(Nota), aluno(_, _, Nota), M).||tabuada(7).">% aluno(Nome, Turma, Nota)
+aluno(ana, manha, 9).
+aluno(rui, noite, 6).
+aluno(eva, manha, 8).
+aluno(leo, noite, 9).
+
+% forall: "para todo", ótimo para imprimir
+tabuada(N) :-
+    forall(between(1, 5, I),
+           ( R is N * I,
+             format("~w x ~w = ~w~n", [N, I, R]) )).</pre>
+  <p>O <code>^</code> diz "não agrupe por essa variável".</p>
+</section>
+
+<section id="entrada-saida">
+<p class="nivel">Intermediário</p>
+<h2>Entrada e saída</h2>
+<p><code>write</code> mostra um termo, <code>nl</code> pula a linha e <code>format</code> monta um texto: cada <code>~w</code> é substituído por um item da lista e <code>~n</code> pula a linha. <code>~2f</code> mostra um número com 2 casas.</p>
+<pre data-q="ola(ana).||recibo(caderno, 12.5).||listar.">ola(Nome) :-
+    write('Olá, '), write(Nome), nl.
+
+recibo(Item, Preco) :-
+    format("Item: ~w | R$ ~2f~n", [Item, Preco]).
+
+fruta(uva).
+fruta(manga).
+
+listar :- forall(fruta(F), writeln(F)).</pre>
+<p>Para ler do teclado no seu computador, use <code>read/1</code>. O que for digitado precisa ser um termo terminado em ponto. O botão <em>Rodar</em> desta página não aceita digitação, então teste este no terminal:</p>
+<pre class="solto">saudar :-
+    write('Seu nome? '),
+    read(Nome),
+    format("Oi, ~w!~n", [Nome]).
+
+?- saudar.
+Seu nome? ana.
+Oi, ana!</pre>
+</section>
+
+<section id="acumuladores">
+  <p class="nivel">Avançado</p>
+  <h2>Acumuladores e recursão de cauda</h2>
+<p>Um <strong>acumulador</strong> é um argumento extra que guarda o resultado parcial, como uma calculadora que vai somando a cada item que passa no caixa.</p>
+  <p>No <code>soma</code> anterior, a conta fica pendente até a volta da recursão. Com um <strong>acumulador</strong>, o resultado parcial vai junto e a chamada recursiva é a última coisa feita, o que permite ao Prolog reaproveitar a pilha.</p>
+  <pre data-q="soma([1, 2, 3, 4], S).||inverte([1, 2, 3], R).||fatorial(10, F).">soma(L, S) :- soma(L, 0, S).
+soma([], A, A).
+soma([H|T], A0, S) :-
+    A is A0 + H,
+    soma(T, A, S).
+
+inverte(L, R) :- inverte(L, [], R).
+inverte([], A, A).
+inverte([H|T], A, R) :- inverte(T, [H|A], R).
+
+fatorial(N, F) :- fatorial(N, 1, F).
+fatorial(0, A, A) :- !.
+fatorial(N, A0, F) :-
+    N > 0,
+    A is A0 * N,
+    N1 is N - 1,
+    fatorial(N1, A, F).</pre>
+  <h3>Ordenação: quicksort</h3>
+  <pre data-q="quicksort([3, 1, 4, 1, 5, 9, 2, 6], L).">quicksort([], []).
+quicksort([P|T], Ordenada) :-
+    partition([X]>>(X =< P), T, Menores, Maiores),
+    quicksort(Menores, M1),
+    quicksort(Maiores, M2),
+    append(M1, [P|M2], Ordenada).</pre>
+<h3>Listas de diferença</h3>
+<p>Técnica de graduação: representar uma lista como <code>Inicio-Fim</code>, em que <code>Fim</code> é uma variável ainda aberta. Assim, concatenar vira uma única unificação, sem percorrer a lista.</p>
+<pre data-q="exemplo(L).">concatena(A-B, B-C, A-C).
+
+exemplo(L) :-
+    concatena([1, 2|F1]-F1, [3, 4|F2]-F2, L-[]).</pre>
+<h3>Outras estruturas: árvores</h3>
+<p>Termos compostos montam estruturas de dados. Aqui, <code>nil</code> é a árvore vazia e <code>no(Esquerda, Valor, Direita)</code> é um nó de uma árvore binária de busca.</p>
+<pre data-q="monta([5, 3, 8, 1], A), em_ordem(A, L).">inserir(X, nil, no(nil, X, nil)).
+inserir(X, no(E, V, D), no(E2, V, D)) :- X < V, !, inserir(X, E, E2).
+inserir(X, no(E, V, D), no(E, V, D2)) :- inserir(X, D, D2).
+
+monta(L, A) :- foldl(inserir, L, nil, A).
+
+em_ordem(nil, []).
+em_ordem(no(E, V, D), L) :-
+    em_ordem(E, LE),
+    em_ordem(D, LD),
+    append(LE, [V|LD], L).</pre>
+</section>
+
+<section id="grafos">
+  <p class="nivel">Avançado</p>
+  <h2>Grafos e busca</h2>
+  <p>Para não andar em círculos, guarde os nós já visitados.</p>
+  <pre data-q="caminho(a, d, C).||menor(a, d, Custo, C).">% aresta(De, Para, Custo)
+aresta(a, b, 4).
+aresta(a, c, 1).
+aresta(c, b, 2).
+aresta(b, d, 5).
+aresta(c, d, 8).
+
+ligado(X, Y, C) :- aresta(X, Y, C) ; aresta(Y, X, C).
+
+caminho(O, D, Caminho) :- busca(O, D, [O], Caminho, _).
+
+busca(D, D, Vis, Caminho, 0) :- reverse(Vis, Caminho).
+busca(N, D, Vis, Caminho, Custo) :-
+    N \== D,
+    ligado(N, P, C),
+    \+ member(P, Vis),
+    busca(P, D, [P|Vis], Caminho, Resto),
+    Custo is C + Resto.
+
+% o menor entre todos os caminhos (força bruta)
+menor(O, D, Custo, Caminho) :-
+    findall(K-Cam, busca(O, D, [O], Cam, K), Todos),
+    sort(Todos, [Custo-Caminho|_]).</pre>
+  <p>Em grafos grandes, use algoritmos como Dijkstra ou A*, ou o <em>tabling</em>.</p>
+</section>
+
+<section id="clp">
+  <p class="nivel">Avançado</p>
+  <h2>Programação com restrições: CLP(FD)</h2>
+<p>"Restrição" é uma condição que a resposta precisa respeitar, como num sudoku. Em vez de testar valor por valor na mão, você declara as regras e a biblioteca elimina as possibilidades impossíveis antes de buscar.</p>
+  <p>Você declara condições sobre inteiros e o sistema encontra os valores. Diferente do <code>is</code>, <code>#=</code> funciona em vários sentidos.</p>
+  <ul>
+    <li><code>ins</code> define o domínio</li>
+    <li><code>#=</code>, <code>#\=</code>, <code>#&lt;</code> declaram restrições</li>
+    <li><code>label/1</code> faz a busca pelos valores</li>
+  </ul>
+  <pre data-q="soma7(X, Y).||5 #= X + 2.||fat(F, 120).">:- use_module(library(clpfd)).
+
+soma7(X, Y) :-
+    [X, Y] ins 1..5,
+    X + Y #= 7,
+    X #< Y,
+    label([X, Y]).
+
+% fatorial que também responde "de que número é 120?"
+fat(0, 1).
+fat(N, F) :-
+    N #> 0, F #> 0,
+    F #= N * F1,
+    N1 #= N - 1,
+    F1 #=< F,
+    fat(N1, F1).</pre>
+  <h3>N rainhas</h3>
+  <pre data-q="rainhas(4, Qs).||rainhas(8, Qs), !.">:- use_module(library(clpfd)).
+
+rainhas(N, Qs) :-
+    length(Qs, N),
+    Qs ins 1..N,
+    seguras(Qs),
+    label(Qs).
+
+seguras([]).
+seguras([Q|Qs]) :- nao_ataca(Qs, Q, 1), seguras(Qs).
+
+nao_ataca([], _, _).
+nao_ataca([Q|Qs], Q0, D) :-
+    Q0 #\= Q,
+    abs(Q0 - Q) #\= D,
+    D1 is D + 1,
+    nao_ataca(Qs, Q0, D1).</pre>
+</section>
+
+<section id="dcg">
+  <p class="nivel">Avançado</p>
+  <h2>Gramáticas: DCG</h2>
+<p>Uma <strong>gramática</strong> diz como frases são formadas. <code>frase --&gt; sujeito, verbo.</code> lê-se "uma frase é um sujeito seguido de um verbo". Entre colchetes ficam as palavras, e entre chaves, código Prolog comum.</p>
+  <p>As <em>Definite Clause Grammars</em> usam <code>--&gt;</code> para descrever frases. Foi para linguagem natural que o Prolog nasceu. Use <code>phrase/2</code> para reconhecer ou gerar.</p>
+  <pre data-q="phrase(frase, [o, gato, dorme]).||phrase(frase, [gato, o, dorme]).||phrase(frase, F).||phrase(anbn(N), [a, a, b, b]).">frase     --> sujeito, verbo.
+sujeito   --> artigo, nome.
+artigo    --> [o].
+artigo    --> [um].
+nome      --> [gato].
+nome      --> [aluno].
+verbo     --> [dorme].
+verbo     --> [estuda].
+
+% a^n b^n, contando quantos há
+anbn(0) --> [].
+anbn(N) --> [a], anbn(M), [b], { N is M + 1 }.</pre>
+</section>
+
+<section id="dinamico">
+  <p class="nivel">Avançado</p>
+  <h2>Base dinâmica e tabling</h2>
+  <h3>Alterar a base durante a execução</h3>
+  <p><code>assertz/1</code> acrescenta uma cláusula no fim, <code>asserta/1</code> no início e <code>retract/1</code> remove. Use com moderação: o programa passa a ter estado.</p>
+  <pre data-q="somar, somar, somar, contador(V).">:- dynamic contador/1.
+contador(0).
+
+somar :-
+    retract(contador(N)),
+    N1 is N + 1,
+    assertz(contador(N1)).</pre>
+  <h3>Tabling (memoização)</h3>
+  <p>Com <code>:- table</code>, o Prolog guarda respostas já calculadas. Isso evita recálculo e resolve muitos casos de recursão à esquerda.</p>
+  <pre data-q="fib(200, F).||alcanca(a, Y).">:- table fib/2, alcanca/2.
+
+fib(0, 0).
+fib(1, 1).
+fib(N, F) :-
+    N > 1,
+    N1 is N - 1, N2 is N - 2,
+    fib(N1, F1), fib(N2, F2),
+    F is F1 + F2.
+
+liga(a, b).
+liga(b, c).
+liga(c, a).
+
+% recursão à esquerda e ciclo, e mesmo assim termina
+alcanca(X, Y) :- alcanca(X, Z), liga(Z, Y).
+alcanca(X, Y) :- liga(X, Y).</pre>
+</section>
+
+<section id="meta">
+  <p class="nivel">Avançado</p>
+  <h2>Metaprogramação e exceções</h2>
+  <p>Programas são termos: um programa Prolog consegue ler e executar outro. Este <strong>meta-interpretador</strong> cabe em poucas linhas e conta como a prova foi feita.</p>
+  <pre data-q="provar(mortal(X), Prova).">:- dynamic homem/1, mortal/1.
+
+homem(socrates).
+mortal(X) :- homem(X).
+
+provar(true, fato) :- !.
+provar((A, B), (PA, PB)) :- !,
+    provar(A, PA),
+    provar(B, PB).
+provar(Meta, Meta-porque-Prova) :-
+    clause(Meta, Corpo),
+    provar(Corpo, Prova).</pre>
+  <h3>Exceções</h3>
+  <pre data-q="dividir(10, 2, R).||dividir(1, 0, R).||idade_valida(-3).">dividir(A, B, R) :-
+    catch(R is A / B,
+          error(evaluation_error(zero_divisor), _),
+          R = 'divisão por zero').
+
+idade_valida(I) :-
+    (   I >= 0 -> true
+    ;   throw(idade_invalida(I))
+    ).</pre>
+  <h3>Mini sistema especialista</h3>
+  <pre data-q="diagnostico(ana, D).||diagnostico(rui, D).">sintoma(ana, febre).
+sintoma(ana, tosse).
+sintoma(ana, dor_no_corpo).
+sintoma(rui, espirro).
+sintoma(rui, coriza).
+
+doenca(gripe, [febre, tosse, dor_no_corpo]).
+doenca(resfriado, [espirro, coriza]).
+
+diagnostico(Pessoa, Doenca) :-
+    doenca(Doenca, Lista),
+    forall(member(S, Lista), sintoma(Pessoa, S)).</pre>
+  <p>É um exemplo didático, sem valor médico.</p>
+</section>
+
+<section id="erros">
+  <p class="nivel">Praticar</p>
+  <h2>Erros comuns</h2>
+  <div class="tabela"><table>
+    <tr><th>Sintoma</th><th>Causa provável</th></tr>
+    <tr><td><code>false</code> inesperado</td><td>Nome digitado diferente, ou maiúscula onde era átomo</td></tr>
+    <tr><td>Aviso <em>Singleton variable</em></td><td>Variável usada uma só vez: erro de digitação ou deveria ser <code>_</code></td></tr>
+    <tr><td><em>Arguments are not sufficiently instantiated</em></td><td><code>is</code> ou comparação com variável sem valor</td></tr>
+    <tr><td>Resposta <code>X = 2+3</code></td><td>Usou <code>=</code> no lugar de <code>is</code></td></tr>
+    <tr><td><em>Stack limit exceeded</em></td><td>Falta caso base, ou recursão à esquerda</td></tr>
+    <tr><td><em>Unknown procedure</em></td><td>Arquivo não carregado, nome ou aridade errados</td></tr>
+    <tr><td>Erro de sintaxe</td><td>Faltou ponto final, ou há espaço entre o nome e o <code>(</code></td></tr>
+  </table></div>
+<h3>Como depurar</h3>
+<ol>
+<li>Teste cada predicado sozinho, do mais simples ao mais complexo.</li>
+<li>Leia os avisos ao carregar o arquivo; eles costumam apontar o erro.</li>
+<li>Use <code>trace.</code> para ver os passos e <code>notrace.</code> para parar.</li>
+<li>Se travar num terminal, aperte <code>Ctrl+C</code> e depois <code>a</code> para abortar.</li>
+</ol>
+</section>
+
+<section id="quiz">
+  <p class="nivel">Praticar</p>
+  <h2>Quiz rápido</h2>
+  <div id="quiz-lista"></div>
+  <p id="placar" aria-live="polite"></p>
+</section>
+
+<section id="exercicios">
+  <p class="nivel">Praticar</p>
+  <h2>Exercícios</h2>
+  <p>Escreva sua solução no espaço abaixo, rode e só depois abra a resposta.</p>
+  <pre data-q="eh_par(4).">% escreva aqui
+eh_par(_) :- fail.</pre>
+
+  <details><summary>1. Fácil: eh_par(N) é verdadeiro se N é par</summary>
+    <pre data-q="eh_par(4).||eh_par(7).">eh_par(N) :- 0 is N mod 2.</pre></details>
+  <details><summary>2. Fácil: avó, usando mae/2 e pai/2</summary>
+    <pre data-q="avo_f(X, ana).">mae(julia, maria).
+mae(maria, ana).
+pai(joao, maria).
+
+genitor(X, Y) :- pai(X, Y) ; mae(X, Y).
+avo_f(A, N) :- mae(A, G), genitor(G, N).</pre></details>
+  <details><summary>3. Médio: último elemento de uma lista</summary>
+    <pre data-q="ultimo([a, b, c], X).">ultimo([X], X).
+ultimo([_|T], X) :- ultimo(T, X).</pre></details>
+  <details><summary>4. Médio: contar quantas vezes um elemento aparece</summary>
+    <pre data-q="conta(a, [a, b, a, c, a], N).">conta(_, [], 0).
+conta(X, [X|T], N) :- !, conta(X, T, M), N is M + 1.
+conta(X, [_|T], N) :- conta(X, T, N).</pre></details>
+  <details><summary>5. Médio: palíndromo</summary>
+    <pre data-q="palindromo([a, r, a]).||palindromo([a, b]).">palindromo(L) :- reverse(L, L).</pre></details>
+  <details><summary>6. Difícil: remover todas as repetições, mantendo a primeira</summary>
+    <pre data-q="unicos([a, b, a, c, b], L).">unicos([], []).
+unicos([H|T], [H|R]) :-
+    exclude(==(H), T, T2),
+    unicos(T2, R).</pre></details>
+  <details><summary>7. Difícil: achatar listas aninhadas</summary>
+    <pre data-q="achata([a, [b, [c, d]], e], L).">achata([], []) :- !.
+achata([H|T], R) :- !,
+    achata(H, H1),
+    achata(T, T1),
+    append(H1, T1, R).
+achata(X, [X]).</pre></details>
+  <details><summary>8. Desafio: colorir um mapa com 3 cores</summary>
+    <pre data-q="mapa(A, B, C, D).">cor(vermelho). cor(verde). cor(azul).
+
+mapa(A, B, C, D) :-
+    cor(A), cor(B), cor(C), cor(D),
+    A \= B, A \= C, B \= C, B \= D, C \= D.</pre></details>
+</section>
+
+<section id="glossario">
+  <p class="nivel">Revisão</p>
+  <h2>Glossário e fontes</h2>
+<p><strong>Resumo da aula:</strong> programas são fatos e regras; você faz consultas; a unificação liga variáveis; o backtracking explora alternativas; repetição é recursão; tudo é termo; relações funcionam em várias direções; e o cut controla a busca.</p>
+  <div class="tabela"><table>
+    <tr><th>Termo</th><th>Significado simples</th></tr>
+    <tr><td>Cláusula</td><td>Um fato ou uma regra</td></tr>
+    <tr><td>Predicado</td><td>Todas as cláusulas com o mesmo nome e aridade</td></tr>
+    <tr><td>Base de conhecimento</td><td>O conjunto de fatos e regras</td></tr>
+    <tr><td>Meta (goal)</td><td>Aquilo que o Prolog está tentando provar</td></tr>
+    <tr><td>Unificação</td><td>Tornar dois termos iguais, ligando variáveis</td></tr>
+    <tr><td>Ponto de escolha</td><td>Lugar para onde o backtracking pode voltar</td></tr>
+    <tr><td>Cut</td><td>Descarta pontos de escolha</td></tr>
+    <tr><td>Negação por falha</td><td><code>\+ G</code> é verdadeiro quando G não pode ser provado</td></tr>
+    <tr><td>Mundo fechado</td><td>O que não está na base é tratado como falso</td></tr>
+  </table></div>
+  <h3>Para continuar estudando</h3>
+  <ul>
+    <li><a href="https://www.swi-prolog.org/pldoc/doc_for?object=manual" target="_blank" rel="noopener">Manual do SWI-Prolog</a>: referência oficial</li>
+    <li><a href="https://lpn.swi-prolog.org" target="_blank" rel="noopener">Learn Prolog Now!</a>: curso gratuito, ótimo para começar (em inglês)</li>
+    <li><a href="https://www.metalevel.at/prolog" target="_blank" rel="noopener">The Power of Prolog</a>, de Markus Triska: avançado, Prolog moderno (em inglês)</li>
+    <li><a href="https://swish.swi-prolog.org" target="_blank" rel="noopener">SWISH</a>: Prolog no navegador</li>
+  </ul>
+</section>
+
+</main>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">Material da monitoria de Paradigmas de Programação · UEPB.</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
